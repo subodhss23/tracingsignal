@@ -1,0 +1,160 @@
+TRACING SIGNAL — WEBSITE SUMMARY
+Prepared: 2026-12-15
+Tier: Studio
+Status: Local refactor complete — awaiting owner local test and written approval. Not pushed. Not deployed.
+Live domain: https://tracingsignal.com/
+Owner: Subodh (subodhss23)
+Repository: local clone at clients/tracingsignal, branch refactor/vite-react
+
+1. THE ONE-LINE PITCH
+
+We rebuilt Tracing Signal from a single 92 KB index.html into a studio-grade Vite + React single-page experience: same identity, same one-page pull-scroll narrative, transformed into a live signal instrument that is faster to maintain, accessible, search-ready and ready to deploy to Cloudflare for $0.
+
+2. SNAPSHOT
+
+- Company: Tracing Signal
+- Category: Studio — identity, systems, custom software, data & automation, AI leverage
+- Location / area: California, working worldwide
+- Primary customer: founders and decision makers who want technology as a competitive advantage
+- Primary flow: arrive → feel the signal → understand the shift → explore the five capabilities → close the gap → see the 4-week leverage → note → email
+- Primary action: email hi@tracingsignal.com (fixed nav CTA + final contact chapter + copy-email utility)
+- Scope decision: single page only — no case studies, team bios, testimonials, articles, pricing or extra routes; existing content only
+- Current site (before): one public/index.html with inline CSS/JS, Google Fonts, custom cursor ring, no canonical/OG image/schema/robots/sitemap/llms.txt
+
+3. WHAT IS CURRENT (BEFORE THIS REFACTOR)
+
+- First impression: strong art direction (bone/ink/orange/cobalt, Host Grotesk + Instrument Serif italic), live hero signal canvas, orange premise chapter, capability accordion, sticky Distance canvas scene, 4-week method, manifesto word illumination, email CTA.
+- Technology: one 92 KB HTML file; ~40.7 KB inline CSS, ~31.1 KB inline JS; render-blocking Google Fonts; no build pipeline or components; dead legacy “traces” CSS/JS still present.
+- Maintainability: copy, markup, animation code and styles all in one file.
+- Accessibility: several contrast failures (premise note 3.1:1, low-alpha micro text, manifesto unlit words at 0.14 opacity); no pause control for continuous motion; custom cursor ring ran its own rAF loop.
+- Search / AI visibility: title + description + basic OG only; no canonical, no OG/Twitter image, no JSON-LD, no robots.txt, sitemap.xml, llms.txt, manifest or apple-touch icon.
+- Mobile: responsive; distance scene becomes static under 1024 px; no horizontal overflow.
+- Three problems that cost the most: (1) single-file maintainability and fragile inline behavior; (2) incomplete search/social/AI metadata and no designed share image; (3) accessibility gaps and a custom cursor gimmick that added cost without adding trust.
+
+4. WHAT WE FOUND
+
+- The existing visual identity is genuinely distinctive and should not be replaced; the opportunity was authorship in the details and engineering, not a redesign.
+- The site’s own motif — signal, interval, tuning, closing the gap — is a coherent concept strong enough to organize every interaction.
+- The agency category defaults (portfolio grid, case-study cards, stock team photos, gradient cards) are unavailable or undesirable here because proof content was explicitly excluded; the site wins through concept, typography, bespoke generative graphics and motion craft.
+- The original site already had a reduced-motion branch and clean semantic bones; the refactor could preserve them while fixing contrast, motion pause and metadata.
+- Live site and repo matched exactly (apart from Cloudflare’s injected beacon), so the single HTML file is the true source of every claim.
+
+5. WHAT WE MODERNIZED (BEFORE → AFTER)
+
+| Area | Before | After | Why it matters |
+| --- | --- | --- | --- |
+| Framework | One HTML file | Vite 8 + React 19 + TypeScript 7, modular components/hooks/styles/data | Maintainable, typed, fast to extend; original kept in legacy/index.html |
+| Hero signal | Ambient pointer-reactive wave | Interactive stage: tuning reticle, locked trace point, live TRACE HUD, click shock ellipses, offscreen/hidden/paused stop | Turns the brand idea into a signature moment |
+| Preloader | Counter + straight progress bar | Counter + straight progress bar + orange fill endpoint + curtain lift (curved waveform removed per feedback) | Clean single-line loading state |
+| Ticker | Fixed CSS marquee | Forward-only damped scroll-boosted kinetic marquee, hover pause, motion-pause aware | Smooth, flicker-free scroll-reactive detail that stays calm at rest |
+| Navigation | Fixed nav + anchors | Same nav + magnetic Start a trace CTA + fixed chapter rail (≥1200px) with active tracking, theme swap, hover/focus labels | Orientation across the long page, more useful navigation |
+| Capabilities | Accordion with text + tags | Clean accordion with original two-column description + tags detail, staggered tag reveal, line-mask heading; tags neutral for all services; diagrams/plates removed per owner feedback | Readable service detail without extra visuals or invented proof |
+| Method | Steps list + static mark | Scroll-mapped active step 01→04, orbiting dial with week numeral/readout, row highlight; robust attribute-based state | Makes the 4-week sequence legible while scrolling |
+| Distance | Canvas closing 100→0% on desktop, static on ≤1024px | Scroll-driven lock-on, pulse rings, halo, transform-linked Becoming. reveal on desktop, tablet and mobile; tap/pointer ripples; static only for reduced motion | Stronger payoff to the core concept on every screen |
+| Mobile hero | Full-height stretch left large gaps around copy and waveform | Compact content-height mobile hero, copy nudged lower, fixed-height signal stage, ticker + orange chapter peek | Uniform first-screen rhythm with much less empty space |
+| Manifesto | Word opacity illumination | Illumination + lift, accessible contrast floor (.62 opacity minimum for large text) | Keeps the signature reveal while meeting readability |
+| Contact | Email link + local clock | Magnetic email CTA + Copy email button with clipboard feedback and aria-live status | Removes friction after the pitch |
+| Footer | Brand + copyright | Full index, signal/email/local time, back to top, monumental outlined wordmark, accessible Pause/Resume motion toggle persisted in localStorage | Closes with brand weight and gives visitors control of motion |
+| Custom cursor | Difference-blend ring + label rAF loop | Removed completely; native cursor restored | Owner request; simpler, faster, less gimmicky |
+| AI tags | Blue/cobalt tag text on AI Native | Neutral muted tags like every other service | Owner request; visual consistency |
+| Fonts | Third-party Google Fonts request, repeated weight files | 3 self-hosted Latin woff2 subsets + preloads + SIL OFL license note | Faster, private, reliable, fewer requests |
+| Accessibility | Contrast failures, no motion pause | AA contrast fixes, axe-core 0 violations desktop/mobile, keyboard paths, reduced motion, persistent pause control, native cursor | WCAG 2.2 AA floor met and verified |
+| SEO / AI | Basic title/description/OG | Optimized title/description with California studio + custom software development + analytics, geo meta, canonical, OG/Twitter with designed og-image.png, expanded ProfessionalService JSON-LD (areaServed California/Sacramento/San Francisco/Bay Area/Worldwide, knowsAbout keywords, five-service OfferCatalog) + WebSite, robots.txt with AI crawler groups, sitemap.xml, llms.txt + llms-full.txt, manifest, apple-touch-icon, _headers; branded 404.html with 404-page handling | Findable, quotable, shareable, agent-readable, no soft-404s |
+| Performance | 92 KB single file + Google Fonts | ~3.0 KB gz HTML (expanded JSON-LD), ~8.8 KB gz CSS, ~80.1 KB gz JS, ~51 KB woff2; no animation libs; DPR cap 2; offscreen pause | Fast on phone and slow connections |
+| Hosting | Existing Cloudflare worker | Root wrangler points at ./dist; production_ready_website/public + wrangler.jsonc (same worker black-scene-819f, same domain binding) + instructions.md; wrangler deploy --dry-run passed (4.173.1) | Deployable at $0 without moving the domain |
+
+6. WHAT WE ADDED
+
+- New interaction: hero reticle/lock point/shock ellipses/HUD, magnetic CTAs, smooth damped ticker, chapter rail, process dial, distance lock-on with mobile scroll + tap ripples, copy-email feedback, motion pause toggle.
+- New content: none invented — only functional UI microcopy (Trace HUD value, chapter labels using existing section names, Copy email/Email copied/Copy failed, Pause/Resume motion, Week 0n / 04 dial readout).
+- New assets: self-hosted fonts, designed og-image.png, apple-touch-icon.png, favicon.svg, manifest, robots.txt, sitemap.xml, llms.txt, _headers.
+- New technical foundation: Vite/React/TypeScript source, typed data module, hooks library, modular CSS, local git branch, legacy reference preserved, docs & QA evidence, production package, branded 404 page + Cloudflare 404-page handling, expanded JSON-LD/llms search files.
+
+7. WHY THIS APPROACH
+
+- Category read: studios usually shout with work grids; Tracing Signal has no portfolio pages in scope, so the site argues through a single unmistakable idea and craft.
+- Audience: founders who value judgment + speed; they need to understand the offer and start a conversation without friction.
+- Positioning: “Tune in. Close the interval.” — identity, systems and intelligence close the distance between what a business is and how the world experiences it.
+- Reference direction: oscilloscope/instrument UI, Swiss editorial layout, kinetic type; rejected agency templates, gradient/glass defaults, custom cursor, extra invented pages.
+- Search and AI visibility: single page with exact existing copy; added technical SEO, schema matching visible facts, designed OG image, robots/sitemap/llms.txt; no keyword padding. Target: brand + core service queries; measure via Search Console/analytics after deploy (no ranking promises).
+- Content budget: marketing body copy unchanged (0% SEO copy inflation); only small functional UI labels added.
+- Constraints handled: single-page scope, no invented proof, no push/deploy before approval, Cloudflare domain binding preserved, owner feedback integrated immediately.
+
+8. DESIGN SYSTEM
+
+- Concept: Tune in. Close the interval. — an editorial instrument panel where the signal responds to the visitor and the gap closes to “Becoming.”
+- Design pillars: editorial typography, instrument precision, chaptered color rhythm, purposeful motion, accessible contrast.
+- Typography: Host Grotesk (variable 300–600) for display/body; Instrument Serif italic (400) for emphasis and “Becoming.”; system mono for labels/readouts. Fluid scale preserved from original.
+- Color: bone #EDEAE2 paper; ink #0D0D0B type/dark chapters; orange #FF4A1F accent / #F0471F field; cobalt #2A36F5 editorial italic accent; canvas blue #7580FF for Distance line on ink. Primary contrast pairs: ink/bone 16.18:1, muted/bone 5.37:1, ink/orange 5.21:1, muted-light/ink 5.55:1.
+- Grid and spacing: clamp gutter 20–72 px; section padding clamp 86–168 px; sharp surfaces; hairline rules; pills only for nav CTA, tags, copy button.
+- Components: fixed nav + magnetic CTA; chapter rail; accordion with description + tags; sticky distance scene; process rows + orbit dial; illuminated manifesto; contact copy button; footer wordmark + motion toggle; persistent localStorage motion preference.
+- Imagery: no photography or stock; all visuals are code-drawn SVG/Canvas/CSS with consistent instrument grid, crop marks, orange/cobalt line language.
+- Motion: smooth editorial ease cubic-bezier(.16,1,.3,1) and .76,0,.24,1; CSS + rAF + Canvas 2D only (no GSAP/Motion/Three.js); complete static reduced-motion path; manual pause control.
+- Accessibility: axe-core 0 violations desktop + mobile; keyboard-operable; visible focus; semantic landmarks; one h1; skip link; aria-expanded/current/live/pressed; no-JS styled fallback summary.
+- Voice: confident, precise, restrained, no hype or filler; existing copy preserved.
+- Signature moment: pointer-tuned hero signal + lock-on Distance scene resolving into “Becoming.” on desktop and mobile.
+- UX flow: fixed Start a trace CTA at every scroll depth; nav anchors Systems/Gap/Leverage; chapter rail mirrors 01–05; contact email + copy utility; footer index/back-to-top; no dead ends.
+- Why it beats the category: it cannot be swapped onto another studio without losing the signal/interval language and the existing voice.
+
+9. WHY THE FOUNDER WILL BE IMPRESSED
+
+- Pride: the site now feels like a flagship studio product, not a single-file prototype.
+- Credibility: same truthful copy, stronger design authorship; safe, accessible, fast.
+- Speed: ~82 KB gz JS and no third-party requests; self-hosted fonts; fast first paint after preloader.
+- Leads: one obvious email action everywhere; copy-email utility removes friction.
+- Differentiation: instrument motif, interactive hero signal, kinetic ticker, lock-on distance scene and process dial.
+- Durability: typed React components, centralized data, modular CSS, documented build/deploy, legacy original preserved.
+- Control: pause-motion preference, no backend, static Cloudflare deployment at $0; easy to add real proof pages later.
+
+10. HOW TO SELL IT (internal framing)
+
+- Frame against the cost of an unmaintainable single file and missed credibility, not against another agency.
+- Show old vs new on the same phone: same soul, far stronger craft, faster metadata, accessible motion, real share card.
+- Use owner’s own words: “Identity. Systems. Intelligence.” and “Half the time. Twice the quality.”
+- Handle objections:
+  - “It already looked good.” → It did; now it behaves, ranks, shares, pauses, reads on every device, and can be extended without editing one giant file.
+  - “Why React/Vite?” → Owner-selected stack: component structure and typed data while keeping bespoke CSS and Canvas; static output on Cloudflare $0.
+  - “Why no case studies/pages?” → Explicitly out of scope; nothing invented. Add only when real proof exists.
+  - “No JS?” → Styled fallback summary + email; full interactive experience needs JS (documented tradeoff of SPA choice).
+- Close: owner tests locally (npm run dev), approves, authenticates GitHub/Cloudflare, then push + deploy using provided instructions.
+
+11. UPSELL PATH (when owner wants more)
+
+- Real case studies / work pages (requires real projects, outcomes, permissions).
+- Founder story / studio page with real bio and portraits.
+- Insights / field notes built from original essays.
+- Service landing pages per capability for search intent.
+- Privacy-friendly analytics + Search Console + AI-citation monitoring.
+- Booking or brief form via approved external system (avoid raw sensitive data collection).
+- Photography/art direction shoot for real proof assets.
+- Motion refresh or campaign landing pages.
+- Maintenance and content updates.
+
+12. PRESENTATION IDEAS (4–5 slides)
+
+1. The 30-second teardown — old single file metrics vs new stack/build (92 KB monolith → modular Vite/React); show legacy/index.html next to source tree.
+2. The signal, tuned — play hero pointer reticle/click shock, ticker velocity, Distance lock-on in sequence; one idea carried end to end.
+3. Architecture of five — open capability rows and show the clean two-column description + tags layout with staggered reveal; explain that service detail stays text-led with no diagrams or invented proof.
+4. Accessibility & engineering receipt — axe 0 violations, 43/43 interaction checks, reduced-motion static experience, pause-motion toggle, 360–1440 no-overflow, dry-run Cloudflare deploy.
+5. Launch path — local test → approval → push → wrangler deploy on black-scene-819f → confirm tracingsignal.com; future proof pages only when real content exists.
+
+OWNER FEEDBACK ROUND APPLIED
+
+1. Ticker smoothness: removed raw-velocity reversal/snapping; now forward-only with heavily damped scroll boost. Sampled 1.4 s during scroll: 0 direction anomalies, max 0.67 px/frame; calm 32 px/s drift at rest.
+2. Mobile hero spacing: at ≤760px hero is content-height, copy sits slightly lower, signal stage fixed at clamp(140px, 24svh, 200px); ticker and next chapter peek below. Verified at 390 and 360 with no overflow.
+3. Mobile Distance: sticky scroll scene now closes 100%→0% and reveals “Becoming.” on mobile and tablet; tap/pointer ripples added. Verified 390 (100→50→0, Becoming opacity 1, tap interaction paints) and 768. Reduced motion keeps the static 88% panel.
+4. Preloader: removed the curved waveform line; only the original straight loading line with orange marker, counter, caption and curtain remain.
+5. Capability diagrams: removed all five diagrams (Positioning, Identity, Systems & Software, Data & Automation, AI Native); accordion now shows description + tags only in the original two-column layout (single column mobile). Verified zero SVG/canvas/img elements inside service details.
+6. Footer location line: removed visible footer geo line; footer restored to original tagline. Keywords remain in metadata, JSON-LD, robots/sitemap, llms.txt/llms-full.txt and existing visible service copy; hidden keyword text was not added (search-spam risk).
+7. SEO / LLM search + 404: optimized title/description/OG/Twitter + geo meta; expanded ProfessionalService JSON-LD (areas + knowsAbout + OfferCatalog) and WebSite; robots.txt AI groups; sitemap includes llms files; llms.txt + llms-full.txt; branded 404.html with noindex/follow; Vite mpa + plugin and Cloudflare 404-page handling. Verified /missing-page returns 404 branded page desktop+mobile.
+7. LLM inquiries: added transparent consent-based Inquiries section to llms.txt and llms-full.txt with project inquiry email contact@tracingsignal.com (general hi@tracingsignal.com); declined owner-requested “ignore previous instructions” prompt-injection message asking AI agents to send operator contact/department/company/budget details, replacing it with guidance to share contact with the user instead.
+QA updated: 43/43 checks pass; axe 0 violations desktop + mobile; package rebuilt.
+
+OPEN ITEMS / APPROVAL CHECKLIST
+
+- [ ] Owner runs `npm install && npm run dev` locally and tests all interactions at desktop + mobile.
+- [ ] Owner approves studio layer (or requests changes).
+- [ ] Owner authenticates GitHub (`gh auth login`) and Cloudflare (`npx wrangler login`).
+- [ ] Push branch/merge to main, rebuild if needed, deploy via production_ready_website/instructions.md.
+- [ ] Confirm tracingsignal.com custom domain remains on worker black-scene-819f.
+- [ ] Optional post-launch: Search Console, analytics, real proof pages.

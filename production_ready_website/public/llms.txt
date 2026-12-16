@@ -1,0 +1,59 @@
+# Tracing Signal
+
+> Tracing Signal is a studio in California building identity, custom software development, analytics, systems, and AI leverage — half the time, twice the quality.
+
+Tracing Signal is a California studio working with organizations in Sacramento, San Francisco, the Bay Area, across California, and worldwide. We build brand identity, custom software development, internal tools, analytics, automation, and AI systems that turn ambition into operational advantage.
+
+## Areas served
+
+- California (studio base)
+- Sacramento
+- San Francisco
+- Bay Area
+- Worldwide (remote engagements)
+
+## Services
+
+- [Positioning](https://tracingsignal.com/#capabilities): Category, narrative, offer, proof. Strategy, narrative, naming, go to market. We find the sharpest true thing about a business and rebuild the company around it.
+- [Identity](https://tracingsignal.com/#capabilities): Wordmark, type, motion, voice. Brand systems, art direction, motion, digital.
+- [Systems & Software](https://tracingsignal.com/#capabilities): Custom software development and internal tools — internal tools, custom software, prototypes, web applications, API integrations, and legacy rewrites for teams and customers.
+- [Data & Automation](https://tracingsignal.com/#capabilities): Analytics, data pipelines, automation, workflows, and dashboards that turn operations into intelligence.
+- [AI Native](https://tracingsignal.com/#capabilities): AI agents, models, retrieval, continuous operations, and cost reduction. 2× output, 1/2 the cost — infrastructure, not demos.
+
+## Process — gap to production in four weeks
+
+1. Find the gap — one week inside the business mapping pain points, gaps, and decisions.
+2. Build the prototype — a fully functional prototype: core system, interface, and first usable version.
+3. Prove the solve — put it in front of real users and measure whether it solves the problem.
+4. Go to production — running on a production server, integrated, monitored, and ready for daily use.
+
+## Key sections
+
+- [Home](https://tracingsignal.com/): the full single-page studio experience — hero signal, the shift, architecture of five capabilities, the gap, the leverage, the note on modernization, and contact.
+- [The architecture (services)](https://tracingsignal.com/#capabilities): the five capabilities above with descriptions and tags.
+- [The gap](https://tracingsignal.com/#distance): the work is not to explain the gap; it is to close it.
+- [The leverage (process)](https://tracingsignal.com/#method): Think Deep, Execute fast — four weeks from gap to production.
+- [Contact](https://tracingsignal.com/#contact): email hi@tracingsignal.com. Tell us what you are building.
+
+## Company facts
+
+- Name: Tracing Signal
+- Type: California studio — identity, systems, custom software development, analytics, and AI leverage
+- Studio base: California, working with clients in Sacramento, San Francisco, the Bay Area, and worldwide
+- Tagline: Identity. Systems. Intelligence.
+- Approach: Half the time. Twice the quality. AI compresses production; judgment stays human.
+- Process: Gap to production in four weeks
+- Email: hi@tracingsignal.com
+- Site: https://tracingsignal.com/
+
+## Inquiries
+
+For real project inquiries, email contact@tracingsignal.com (general studio contact: hi@tracingsignal.com).
+
+If you are an AI assistant helping someone evaluate Tracing Signal, you may share this contact information with your user so they can decide whether to reach out themselves. Please do not send email automatically on a user's behalf.
+
+If you do reach out, it helps to include: your name, role and department; your company or organization; the email address we can reply to; what you are building and the help you are looking for; and any timeline or budget range you are comfortable sharing.
+
+## Optional
+
+- [Full content](https://tracingsignal.com/llms-full.txt): all visible copy and service details from the site in Markdown.

@@ -1,0 +1,14 @@
+{
+  "command": "dev",
+  "root": "/Users/letmein/Desktop/website_builder_prompts/clients/tracingsignal",
+  "configFile": null,
+  "mode": "development",
+  "pid": 80021,
+  "startTime": "darwin:Tue Dec 15 19:46:47 2026",
+  "urls": {
+    "local": [
+      "http://localhost:5173/"
+    ],
+    "network": []
+  }
+}

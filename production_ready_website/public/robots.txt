@@ -1,0 +1,17 @@
+# Tracing Signal — https://tracingsignal.com/
+User-agent: *
+Allow: /
+
+# AI search, assistant and training crawlers are welcome to read public pages.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://tracingsignal.com/sitemap.xml

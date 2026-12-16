@@ -1,0 +1,262 @@
+{
+  "client": "Tracing Signal",
+  "slug": "tracingsignal",
+  "domain": "https://tracingsignal.com/",
+  "tier": "studio",
+  "status": "local-review-pending-owner-approval",
+  "source": {
+    "repository": "https://github.com/subodhss23/tracingsignal",
+    "branch": "refactor/vite-react",
+    "legacyFile": "legacy/index.html",
+    "liveSite": "https://tracingsignal.com/"
+  },
+  "concept": {
+    "name": "Tune in. Close the interval.",
+    "thesis": "Tracing Signal is a live instrument: the visitor tunes the signal, sees the architecture of services, closes the distance between what a business is and how the world experiences it, and turns ambition into a four-week production process.",
+    "emotionalArc": [
+      "arrival and tuning",
+      "recognition of the gap",
+      "clarity of architecture",
+      "tension closing to zero",
+      "lean execution",
+      "resolve",
+      "one clear action"
+    ],
+    "signatureMoments": [
+      "Preloader count along a straight progress line with orange marker and curtain lift",
+      "Hero signal stage: pointer reticle, locked trace point, live TRACE HUD, click shock ellipses",
+      "Distance scene closing 100% to 0% with lock-on brackets and Becoming. reveal",
+      "Footer monumental outlined wordmark"
+    ],
+    "refuses": [
+      "extra routes",
+      "case studies or invented proof",
+      "team bios or testimonials",
+      "stock photography",
+      "gradient/glass AI defaults",
+      "custom cursor ring",
+      "blue-tinted AI service tags"
+    ]
+  },
+  "audience": {
+    "primary": "Founders and decision makers seeking identity, systems, software and AI leverage as competitive advantage",
+    "primaryAction": "Email hi@tracingsignal.com",
+    "contactChannel": "hi@tracingsignal.com",
+    "location": "California, Worldwide"
+  },
+  "design": {
+    "colors": {
+      "bone": "#EDEAE2",
+      "bone2": "#E2DED3",
+      "ink": "#0D0D0B",
+      "ink2": "#151512",
+      "muted": "#625E56",
+      "mutedLight": "rgba(237,234,226,.56)",
+      "line": "rgba(13,13,11,.17)",
+      "lineStrong": "rgba(13,13,11,.32)",
+      "lineLight": "rgba(237,234,226,.16)",
+      "orange": "#FF4A1F",
+      "orangeField": "#F0471F",
+      "cobalt": "#2A36F5",
+      "canvasBlue": "#7580FF"
+    },
+    "typography": {
+      "sans": {
+        "family": "Host Grotesk",
+        "source": "self-hosted latin woff2 variable 300-600",
+        "role": "display, body, buttons"
+      },
+      "serif": {
+        "family": "Instrument Serif",
+        "source": "self-hosted latin woff2 400 normal + italic",
+        "role": "italic emphasis and Becoming."
+      },
+      "mono": {
+        "family": "SF Mono / SFMono-Regular / ui-monospace / Cascadia Mono / Menlo",
+        "role": "labels, metadata, instrument readouts"
+      }
+    },
+    "spacing": {
+      "pageGutter": "clamp(20px, 4.6vw, 72px)",
+      "sectionPadding": "clamp(86px, 13vh, 168px)",
+      "sectionHeadMargin": "clamp(46px, 8vh, 96px)"
+    },
+    "radii": {
+      "surfaces": "0 (sharp editorial)",
+      "pills": "999px for nav CTA, tags, copy-email button"
+    },
+    "texture": {
+      "grain": "fixed SVG fractalNoise overlay, opacity .055, soft-light, z-index 1100"
+    },
+    "easing": {
+      "ease": "cubic-bezier(.16,1,.3,1)",
+      "easeIo": "cubic-bezier(.76,0,.24,1)"
+    }
+  },
+  "motion": {
+    "stack": [
+      "React 19 state",
+      "Canvas 2D",
+      "requestAnimationFrame",
+      "IntersectionObserver",
+      "CSS animations/transitions"
+    ],
+    "libraries": [],
+    "features": [
+      "preloader count, straight progress bar and curtain (curved waveform removed per owner feedback)",
+      "hero signal reticle/lock point/shock ellipses/HUD",
+      "damped forward-only scroll-boosted kinetic ticker (no reversal/snapping)",
+      "chapter rail active tracking and theme swap",
+      "capability accordion with line-mask heading and staggered tag reveal (no diagrams/plates)",
+      "method scroll-mapped active step and orbit dial",
+      "distance lock brackets, pulse rings, halo, Becoming transform, pointer/tap ripples on desktop, tablet and mobile",
+      "manifesto scroll-linked word illumination and lift",
+      "magnetic nav and contact CTAs",
+      "copy email feedback",
+      "footer wordmark stroke intensification"
+    ],
+    "reducedMotion": "instant complete static experience; canvases render single static frames; ticker static; distance static 88% panel; ambience off",
+    "manualPause": "footer Pause/Resume motion button persists ts-motion in localStorage, adds html.motion-paused, stops canvases/ticker/CSS animations and reports aria-pressed",
+    "performance": {
+      "dprCap": 2,
+      "offscreenPause": true,
+      "visibilityPause": true,
+      "initialJsGzipKb": 81.75,
+      "initialCssGzipKb": 9.46,
+      "htmlGzipKb": 2.18,
+      "fontWoff2Kb": 50.9
+    }
+  },
+  "interaction": {
+    "nav": [
+      "Systems #capabilities",
+      "Gap #distance",
+      "Leverage #method",
+      "Start a trace #contact"
+    ],
+    "chapters": [
+      "premise",
+      "capabilities",
+      "distance",
+      "method",
+      "contact"
+    ],
+    "accordion": "single open capability; paragraph + tags only (no diagrams/plates/SVG/canvas/images); aria-expanded; keyboard native button; staggered tag reveal",
+    "contact": [
+      "mailto hi@tracingsignal.com",
+      "copy email with clipboard feedback and aria-live status"
+    ],
+    "footer": [
+      "Index anchors",
+      "signal email",
+      "live California clock",
+      "back to top",
+      "pause/resume motion"
+    ],
+    "distance": "sticky scroll scene closing 100% to 0% on all non-reduced-motion viewports including mobile/tablet; tap/pointer ripples; lock-on near completion; Becoming. reveal",
+    "mobileHero": "compact height at <=760px with copy moved slightly lower and fixed-height signal stage for an even vertical rhythm",
+    "ticker": "forward-only damped drift with smooth scroll-speed boost; hover pause; motion-pause aware",
+    "preloader": "straight progress line only; no curved waveform trace"
+  },
+  "accessibility": {
+    "target": "WCAG 2.2 AA",
+    "contrastFixes": [
+      "premise note and footnote ink on orange",
+      "manifesto unlit words opacity floor .62 with transform lift",
+      "micro text on ink uses muted-light .56 or stronger",
+      "manifesto sign/support solid ink on orange",
+      "hero side label full muted",
+      "chapter rail nums .7 and bars .6 opacity"
+    ],
+    "keyboard": true,
+    "visibleFocus": true,
+    "reducedMotion": true,
+    "motionPauseControl": true,
+    "noJsFallback": "styled index.html noscript summary with five capabilities, contact copy and email",
+    "axeViolations": {
+      "desktop": 0,
+      "mobile": 0
+    }
+  },
+  "seo": {
+    "title": "Tracing Signal\u00ae \u2014 California Studio for Identity, Systems & AI",
+    "description": "Tracing Signal is a California studio for identity, custom software development, analytics, systems, and AI leverage \u2014 half the time, twice the quality.",
+    "canonical": "https://tracingsignal.com/",
+    "ogImage": "https://tracingsignal.com/og-image.png",
+    "structuredData": [
+      "ProfessionalService",
+      "WebSite"
+    ],
+    "files": [
+      "robots.txt",
+      "sitemap.xml",
+      "llms.txt",
+      "llms-full.txt",
+      "404.html",
+      "site.webmanifest",
+      "favicon.svg",
+      "apple-touch-icon.png",
+      "_headers"
+    ],
+    "crawlerPolicy": "open (User-agent: * Allow: / plus explicit Allow for AI search/assistant/training crawlers)",
+    "noAdditionalBodyCopyForSeo": true,
+    "targetKeywords": [
+      "studio in california",
+      "studio in sacramento",
+      "studio in san francisco",
+      "bay area",
+      "custom software development",
+      "analytics",
+      "software development",
+      "internal tools",
+      "development"
+    ],
+    "keywordPlacement": "title, meta description, OG/Twitter, geo meta, JSON-LD areaServed/knowsAbout/hasOfferCatalog, robots.txt, sitemap.xml, llms.txt, llms-full.txt, existing visible capability copy",
+    "hiddenKeywordText": false,
+    "hiddenTextPolicy": "No hidden keyword text in DOM/CSS; hidden keyword stuffing refused as search-spam risk. Footer keeps original tagline only.",
+    "notFoundHandling": {
+      "file": "404.html",
+      "metaRobots": "noindex, follow",
+      "localDevPreview": "Vite appType mpa + custom notFound plugin serves 404.html with HTTP 404",
+      "cloudflare": "assets.not_found_handling = 404-page in wrangler.jsonc"
+    }
+  },
+  "stack": {
+    "framework": "Vite 8 + React 19 + TypeScript 7",
+    "routing": "none (single page, hash anchors)",
+    "css": "handwritten modular CSS, no framework",
+    "fonts": "self-hosted Google Fonts (Host Grotesk, Instrument Serif) SIL OFL 1.1",
+    "hosting": "Cloudflare Workers Static Assets, worker black-scene-819f, $0",
+    "package": "production_ready_website/public + wrangler.jsonc + instructions.md"
+  },
+  "pages": [
+    {
+      "path": "/",
+      "title": "Tracing Signal\u00ae \u2014 California Studio for Identity, Systems & AI",
+      "sections": [
+        "#index",
+        "ticker",
+        "#premise",
+        "#capabilities",
+        "#distance",
+        "#method",
+        "#manifesto",
+        "#contact",
+        "footer"
+      ]
+    }
+  ],
+  "openItems": [
+    "Owner local test and written approval before any push or deploy",
+    "Future proof pages (case studies, team, insights) only if real content is supplied later",
+    "GitHub and Cloudflare authentication still required on owner machine for push/deploy"
+  ],
+  "qa": {
+    "automatedChecksPassed": 43,
+    "automatedChecksTotal": 43,
+    "axeViolations": {
+      "desktop": 0,
+      "mobile": 0
+    }
+  }
+}

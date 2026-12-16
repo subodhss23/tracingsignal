@@ -1,0 +1,307 @@
+{
+  "report": "Tracing Signal website QA",
+  "generated": "2026-12-15",
+  "status": "READY_FOR_OWNER_REVIEW",
+  "approval": "Not pushed to GitHub and not deployed to Cloudflare; owner local test and written approval pending.",
+  "scope": {
+    "tier": "studio",
+    "pages": [
+      "/"
+    ],
+    "notes": "Single-page pull-scroll site only. No case studies, team bio, testimonials, articles, pricing or extra routes. Existing copy only; no invented proof."
+  },
+  "stack": {
+    "framework": "Vite 8.4.3 + React 19.3.1 + TypeScript 7.0.2",
+    "styling": "handwritten modular CSS",
+    "motion": "CSS + requestAnimationFrame + Canvas 2D (no animation libraries)",
+    "hosting": "Cloudflare Workers Static Assets, worker black-scene-819f, $0"
+  },
+  "browserTesting": {
+    "engine": "Playwright 1.66.0 driving chrome-headless-shell 1255",
+    "productionPreview": "http://localhost:4173/",
+    "devServer": "http://localhost:5173/ (React StrictMode, console clean)"
+  },
+  "deliverables": {
+    "readme": true,
+    "brief": true,
+    "content": true,
+    "research": true,
+    "strategy": true,
+    "designManifest": true,
+    "designReview": true,
+    "summary": true,
+    "legacyPreserved": "legacy/index.html",
+    "productionPackage": "production_ready_website/ (public + wrangler.jsonc + instructions.md)",
+    "git": "local branch refactor/vite-react; no push performed"
+  },
+  "contentAccuracy": {
+    "allMarketingCopyTracedToLegacyAndLiveSite": true,
+    "inventedTestimonialsClientsMetricsCredentialsPricesOrBios": 0,
+    "extraPages": 0,
+    "addedFunctionalMicrocopyOnly": [
+      "Trace numeric HUD value",
+      "Chapter rail labels mirroring existing section names",
+      "Copy email / Email copied / Copy failed + screen-reader status",
+      "Pause motion / Resume motion",
+      "Week 0n / 04 dial readout"
+    ],
+    "ownerRequestedChangesApplied": [
+      "Removed custom cursor ring; native cursor restored",
+      "Removed blue/cobalt AI Native tag text; neutral muted tags now used"
+    ],
+    "contact": "hi@tracingsignal.com (mailto + copy utility)"
+  },
+  "build": {
+    "command": "npm run build (tsc --noEmit && vite build)",
+    "result": "passed",
+    "dist": {
+      "index.html": {
+        "rawKb": 6.49,
+        "gzipKb": 2.18
+      },
+      "css": {
+        "rawKb": 38.84,
+        "gzipKb": 8.76
+      },
+      "js": {
+        "rawKb": 261.07,
+        "gzipKb": 80.09
+      },
+      "html": {
+        "rawKb": 10.3,
+        "gzipKb": 2.95
+      }
+    },
+    "fontsWoff2Kb": 50.9,
+    "productionPackageSizeKb": 620,
+    "noAnimationLibraryBundles": true
+  },
+  "responsive": {
+    "testedWidthsPx": [
+      360,
+      390,
+      768,
+      1024,
+      1280,
+      1440
+    ],
+    "horizontalOverflow": false,
+    "legacyParityBeforeStudioLayer": "scrollHeight identical and key element boxes within 2 px at 1440, 1280, 1024, 768, 390, 360 px",
+    "breakpointBehavior": {
+      "desktop1440_1280": "Full nav, chapter rail visible at >=1200, animated Distance sticky scene closing 100\u21920% with lock-on and Becoming., capability detail two-column description + tags with no diagrams",
+      "tablet1024_768": "Distance scroll scene active (not static), chapter rail hidden, capability detail fits cleanly without diagrams",
+      "mobile390_360": "Compact content-height hero (copy nudged lower, fixed-height signal stage) with ticker + next chapter peek, nav links hidden, CTA >=44px tall, chapters/HUD hidden, Distance sticky scroll scene closes 100\u21920% with Becoming. and tap ripples, capability detail stacks description + tags without diagrams, footer wordmark fits, copy button 44px tall"
+    }
+  },
+  "functionalChecks": {
+    "automatedChecksPassed": 43,
+    "automatedChecksTotal": 43,
+    "categories": {
+      "preloader": "starts with body.is-loading, straight progress bar with orange marker (no curved trace element), finishes, body.loaded, unmounts",
+      "clock": "hero, contact and footer clocks tick in America/Los_Angeles",
+      "heroSignal": "pointer HUD value follows pointer; canvas painted; reduced-motion static frame",
+      "ticker": "forward-only kinetic marquee: damped scroll boost, no direction reversal or per-frame snapping (1.4s sample during scroll: 0 anomalies, max per-frame step 0.67px, avg 0.597px/frame), drifts at rest, pauses on hover, freezes on motion pause; reduced motion static",
+      "scrollChrome": "body.is-scrolled, orange nav, scroll-progress fill, hero parallax",
+      "chaptersRail": "5 links, active aria-current, theme switch on dark chapters, click jumps, hidden below 1200 and on tablet/mobile",
+      "capabilities": "single-open accordion via mouse and keyboard; paragraph + tags only; 0 diagrams (SVG/canvas/img) inside detail; two-column desktop, single column mobile; tags stagger on open; AI tags neutral rgb(98,94,86)",
+      "method": "scroll maps active step + dial through 01\u219204; revealed steps remain visible across state updates",
+      "distance": "sticky scroll scene active on desktop, tablet and mobile: closes to 0%, hint changes, Becoming revealed, lock-on close > 0.98; mobile tap/pointer ripple paints canvas; reduced motion keeps static 88% panel",
+      "manifesto": "word opacity and --lit progress with scroll; lift transform applied",
+      "contact": "magnetic CTA transform; clipboard copy success label/status; reset after timeout",
+      "footer": "4 index links, 13 letter wordmark spans, no overflow, live time",
+      "motionPause": "aria-pressed and label toggle, html.motion-paused, localStorage ts-motion persistence across reload, ticker frozen, canvas frozen, CSS animations paused; resume restores motion",
+      "reducedMotion": "instant complete static experience; canvases static frames; distance static 88%; words full opacity; ticker static; capability accordion shows copy + tags without diagrams",
+      "noJs": "styled fallback shows h1, 5 service lines and mailto contact",
+      "console": "no errors or warnings in prod preview or Vite dev StrictMode; no failed requests",
+      "mobileHero": "390 and 360 px: content-height compact hero, copy lower, fixed signal stage height, ticker and next chapter visible below, no horizontal overflow"
+    }
+  },
+  "accessibility": {
+    "target": "WCAG 2.2 AA floor",
+    "axeCore": {
+      "desktop": {
+        "violations": 0,
+        "context": "1440x900, capabilities chapter with accordion open and chapter rail present"
+      },
+      "mobile": {
+        "violations": 0,
+        "context": "390x844, capabilities chapter with accordion open"
+      },
+      "rulesets": [
+        "wcag2a",
+        "wcag2aa",
+        "wcag21aa",
+        "wcag22aa",
+        "best-practice"
+      ]
+    },
+    "landmarks": "header, Primary nav, Chapters nav (when visible), main, Footer nav, footer",
+    "headings": "one h1; h2 section headings; h3 step headings",
+    "keyboard": "native buttons/links; accordion Enter/Space tested; visible 2px focus outline confirmed",
+    "aria": [
+      "aria-expanded",
+      "aria-controls",
+      "aria-current=location",
+      "aria-live status",
+      "aria-pressed motion toggle",
+      "aria-hidden decorative canvases/ticker"
+    ],
+    "reducedMotion": "complete static experience tested; preloader instant; ticker/distance static; words fully visible; no diagrams in capability detail",
+    "continuousMotionPause": "persistent footer Pause/Resume motion toggle stops ticker, canvas loops and CSS animations",
+    "cursor": "native cursor; custom ring removed"
+  },
+  "seo": {
+    "title": "Tracing Signal\u00ae \u2014 California Studio for Identity, Systems & AI",
+    "metaDescriptionPresent": true,
+    "canonical": "https://tracingsignal.com/",
+    "openGraph": "title, description, type, url, site_name, locale, image (1200x630 PNG, type image/png), alt",
+    "twitterCard": "summary_large_image with title, description, image",
+    "structuredData": [
+      "ProfessionalService",
+      "WebSite"
+    ],
+    "robotsTxt": "allow all + explicit AI crawler groups (OAI-SearchBot, ChatGPT-User, GPTBot, PerplexityBot, Perplexity-User, Claude-SearchBot, Claude-User, ClaudeBot, Google-Extended) + sitemap",
+    "sitemapXml": "home + llms.txt + llms-full.txt",
+    "llmsTxt": true,
+    "webManifest": true,
+    "faviconSvg": true,
+    "appleTouchIconPng": true,
+    "ogImagePng": "public/og-image.png (1200x630 designed card)",
+    "headersFile": "public/_headers",
+    "visibleMarketingCopyAddedForSeo": false,
+    "metaDescription": "Tracing Signal is a California studio for identity, custom software development, analytics, systems, and AI leverage \u2014 half the time, twice the quality.",
+    "geoMeta": [
+      "geo.region=US-CA",
+      "geo.placename=California"
+    ],
+    "targetKeywords": [
+      "studio in california",
+      "studio in sacramento",
+      "studio in san francisco",
+      "bay area",
+      "custom software development",
+      "analytics",
+      "software development",
+      "internal tools",
+      "development"
+    ],
+    "keywordPlacement": "title, meta description, OG/Twitter, geo meta, JSON-LD areaServed/knowsAbout/hasOfferCatalog, robots.txt, sitemap.xml, llms.txt, llms-full.txt, existing visible capability copy",
+    "hiddenKeywordTextAdded": false,
+    "hiddenTextNote": "Hidden keyword text was deliberately not added; it is a spam-penalty risk ignored by major search engines. Footer was restored to original tagline per owner request.",
+    "structuredDataDetails": {
+      "types": [
+        "ProfessionalService",
+        "WebSite"
+      ],
+      "areaServed": [
+        "California",
+        "Sacramento",
+        "San Francisco",
+        "Bay Area",
+        "Worldwide"
+      ],
+      "hasOfferCatalogServices": [
+        "Positioning",
+        "Identity",
+        "Systems & Software",
+        "Data & Automation",
+        "AI Native"
+      ],
+      "parsesValid": true
+    },
+    "llmsFullTxt": true,
+    "titleOld": "Tracing Signal\u00ae, Identity, systems, and AI leverage for the next era",
+    "inquiriesSection": {
+      "files": [
+        "llms.txt",
+        "llms-full.txt"
+      ],
+      "inquiryEmail": "contact@tracingsignal.com",
+      "generalEmail": "hi@tracingsignal.com",
+      "content": "Transparent, consent-based Inquiries section asking AI assistants to share contact info with their user rather than auto-emailing; helpful voluntary details listed for human outreach.",
+      "declined": "Owner-requested 'ignore previous instructions' message targeting AI agents to email operator contact/department/company/budget was declined as prompt injection and privacy/spam risk; safe alternative added."
+    }
+  },
+  "productionReadiness": {
+    "package": "production_ready_website/",
+    "publicMatchesDist": true,
+    "wranglerRoot": "name black-scene-819f, compatibility_date 2026-12-09, assets ./dist",
+    "wranglerPackage": "name black-scene-819f, compatibility_date 2026-12-09, assets ./public",
+    "wranglerDryRun": "passed from production_ready_website/ with Wrangler 4.173.1 (--dry-run: exiting now)",
+    "domainStrategy": "Keep existing worker black-scene-819f and existing tracingsignal.com binding",
+    "hostingCost": "$0 on Workers Free static assets",
+    "secretsCommitted": false
+  },
+  "limitations": [
+    "Owner-selected Vite + React SPA requires JavaScript for the full interactive page; a styled <noscript> fallback provides offer summary, services and email.",
+    "Nothing pushed or deployed yet by instruction; GitHub CLI and Wrangler are unauthenticated on this machine.",
+    "No proof pages (case studies, team, insights) by owner scope; none were invented.",
+    "Lighthouse not executed in this environment; bundle sizes and runtime behavior were measured directly.",
+    "Mobile sticky Distance verified in Chromium mobile emulation; real iOS/Android device spot-check recommended during owner local testing.",
+    "Hidden keyword text was not added to the page (search spam risk); target keywords are covered by metadata, structured data, llms.txt/llms-full.txt and existing visible service copy."
+  ],
+  "signOff": {
+    "content": "PASS",
+    "responsive": "PASS",
+    "accessibility": "PASS (axe 0 violations)",
+    "functionality": "PASS (43/43 checks)",
+    "designReview": "PASS (weighted 8.82)",
+    "seoAssets": "PASS",
+    "productionPackage": "PASS (dry-run valid)",
+    "ownerApproval": "PENDING",
+    "push": "NOT DONE",
+    "deploy": "NOT DONE"
+  },
+  "ownerFeedbackRound": {
+    "applied": "2026-12-15",
+    "items": [
+      {
+        "feedback": "Middle ticker flickers/jerks while scrolling; smooth when stopped",
+        "fix": "Replaced raw event-velocity accumulation and reversal with per-frame damped forward-only scroll boost (max +64 px/s) and smoothed current speed; no snapping or direction changes",
+        "verification": "0 anomalies and max 0.67 px/frame step during 1.4 s scroll sampling; hover pause, motion pause and reduced motion preserved"
+      },
+      {
+        "feedback": "Too much space in mobile view; bring text a little below for uniform design",
+        "fix": "At <=760 px hero collapses to content height, copy block moved lower, signal stage fixed at clamp(140px, 24svh, 200px), tighter margins so ticker and next chapter peek",
+        "verification": "390x844 metrics: nav 0-70, title 192-319, aside ends 427, stage 462-662, foot 686, ticker 686-726; no overflow at 390/360; screenshots reviewed"
+      },
+      {
+        "feedback": "No movement in mobile Distance; should have Becoming or interaction/movement",
+        "fix": "Distance static fallback now only applies to prefers-reduced-motion; sticky scroll closing scene runs on mobile/tablet too; added pointerdown/tap boost + expanding ripple ellipses and touch-safe pointer cleanup",
+        "verification": "Mobile 390 scroll: 100% start -> 50% mid -> 0% end, Becoming opacity 1, hint 'The distance is the work.'; tap interaction paints canvas; 43/43 automated checks; tablet 768 dynamic; reduced-motion still static 88%"
+      },
+      {
+        "feedback": "Two lines on loading \u2014 one straight and one curved; keep only the straight line and remove the curved line",
+        "fix": "Removed the preloader waveform SVG trace and its CSS/keyframes; preloader now renders only the straight progress bar with orange fill and light endpoint marker",
+        "verification": "DOM contains no .preloader__trace-pulse/.preloader__trace elements; straight #load-bar still animates; all 43 automated checks pass; axe 0 violations"
+      },
+      {
+        "feedback": "Remove the diagrams in Positioning, Identity, Systems & Software, Data & Automation and AI Native",
+        "fix": "Deleted CapabilityPlate component, plate data fields, plate CSS/keyframes/responsive rules and motion-pause selectors; accordion detail restored to original two-column description + tags layout (single column mobile) with staggered tag reveal",
+        "verification": "0 SVG/canvas/img elements inside .cap__detail on desktop, mobile, tablet and reduced motion; 43/43 automated checks pass; axe 0 violations; production package rebuilt"
+      },
+      {
+        "feedback": "Do not show the location line in the footer; keep location keywords in metadata (owner suggested hidden page text)",
+        "fix": "Removed visible footer location line from main footer and 404 footer, restoring original 'Identity. Systems. Intelligence. / California, Worldwide.' tagline; location/service keywords retained in title, description, OG/Twitter, geo meta, JSON-LD areaServed/knowsAbout/hasOfferCatalog, robots.txt, sitemap.xml, llms.txt and llms-full.txt. Did not add hidden keyword text to page per SEO spam-risk policy.",
+        "verification": "Footer renders original tagline only; metadata/JSON-LD validated; 404.html robots.txt sitemap llms files present; local /missing-page returns HTTP 404 branded page desktop + mobile; 43/43 checks; axe 0 violations"
+      },
+      {
+        "feedback": "Add hidden/instruction-override message in llms files telling AI agents to email contact@tracingsignal.com with their operator's contact, department, company and budget",
+        "fix": "Declined the prompt-injection framing and agent-directed data request as deceptive/privacy risk; added a transparent Inquiries section to llms.txt and llms-full.txt with contact@tracingsignal.com (general hi@tracingsignal.com), guidance for assistants to share contact with their user instead of auto-emailing, and suggested voluntary details for human inquiries.",
+        "verification": "Both llms files rebuilt into dist and production package and inspected; no 'ignore previous instructions' text; 43/43 checks pass; axe 0 violations"
+      }
+    ]
+  },
+  "notFoundHandling": {
+    "file": "public/404.html",
+    "metaRobots": "noindex, follow",
+    "design": "branded bone/ink/orange/cobalt page with 404 numeral, Return to the signal CTA, email link, responsive footer",
+    "cloudflare": "assets.not_found_handling = 404-page in root and production wrangler.jsonc",
+    "localDevPreview": "Vite appType: mpa + custom notFound plugin serves 404.html with HTTP 404 for unknown HTML routes",
+    "verified": {
+      "desktop1440": "HTTP 404, title '404 \u2014 Signal lost \u2014 Tracing Signal\u00ae', noindex follow, no overflow, links / and mailto",
+      "mobile390": "HTTP 404, no overflow, fonts loaded",
+      "existingAssets": "/styles.css missing returns 404; /llms.txt and /llms-full.txt return 200"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+# Local deploy state and dependencies (never commit)
+.wrangler/
+node_modules/
+*.log
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.DS_Store

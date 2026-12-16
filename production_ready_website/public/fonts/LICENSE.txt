@@ -1,0 +1,10 @@
+Fonts served from this site are self-hosted Latin subsets sourced from Google Fonts
+and distributed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org).
+
+- Host Grotesk (variable weight 300–600): https://fonts.google.com/specimen/Host+Grotesk
+- Instrument Serif (regular and italic): https://fonts.google.com/specimen/Instrument+Serif
+
+Files:
+- host-grotesk-latin.woff2
+- instrument-serif-latin.woff2
+- instrument-serif-latin-italic.woff2

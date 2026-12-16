@@ -1,0 +1,26 @@
+{
+  "name": "Tracing Signal",
+  "short_name": "Tracing Signal",
+  "description": "Tracing Signal is a California studio for identity, custom software development, analytics, systems, and AI leverage.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#EDEAE2",
+  "theme_color": "#0D0D0B",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "lang": "en",
+  "dir": "ltr",
+  "scope": "/",
+  "categories": [
+    "business",
+    "design",
+    "software",
+    "technology"
+  ]
+}

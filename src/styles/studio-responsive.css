@@ -1,0 +1,39 @@
+/* Studio layer responsive + fallbacks (loaded after the core responsive sheet). */
+
+@media (max-width:1199px){
+  .chapters{display:none}
+}
+
+@media (max-width:900px){
+  .footer__grid{grid-template-columns:1.3fr .7fr 1fr;gap:28px}
+  .footer__top-wrap{grid-column:1;grid-row:2;justify-self:start}
+}
+
+@media (max-width:760px){
+  /* Compact mobile hero: move the copy block slightly lower and pull the
+     signal stage closer so the vertical rhythm is even and nothing floats. */
+  .hero{min-height:0}
+  .hero__inner{flex:0 0 auto;padding-top:clamp(148px,20svh,186px)}
+  .hero__main{padding-top:clamp(18px,2.8vh,28px);padding-bottom:0}
+  .signal{flex:0 0 auto;margin-top:clamp(20px,3.6vh,34px);min-height:0}
+  .signal__stage{flex:none;height:clamp(140px,24svh,200px);min-height:0}
+  .signal__foot{padding:2px 0 10px}
+
+  .signal__hud{display:none}
+  .contact__side{align-items:flex-start}
+  .footer__grid{grid-template-columns:1fr 1fr;gap:30px 24px}
+  .footer__brand{grid-column:1 / -1}
+  .footer__top-wrap{grid-column:1 / -1;grid-row:auto;justify-self:start}
+  .footer__base span:nth-child(3){display:inline}
+  .footer__base{row-gap:4px}
+}
+
+@media (max-width:520px){
+  .footer__nav a,.footer__mail{font-size:12px}
+  .method__mark-readout{font-size:7px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .method__orbit{transition:none}
+  .chapters{animation:none}
+}
