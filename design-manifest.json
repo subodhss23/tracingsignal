@@ -7,7 +7,7 @@
   "source": {
     "repository": "https://github.com/subodhss23/tracingsignal",
     "branch": "refactor/vite-react",
-    "legacyFile": "legacy/index.html",
+    "legacyFile": "Removed from working tree; original pre-refactor single file available in git history (commit 52e1e66)",
     "liveSite": "https://tracingsignal.com/"
   },
   "concept": {

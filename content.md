@@ -1,6 +1,6 @@
 # Content
 
-Single source of publishable facts and copy. Every visible sentence in the site traces to the original `legacy/index.html` (which matches the live https://tracingsignal.com/ text exactly, ignoring Cloudflare’s injected beacon script) or to functional UI microcopy listed at the bottom.
+Single source of publishable facts and copy. Every visible sentence in the site traces to the original pre-refactor single file (available in Git history at commit `52e1e66`, and matching the live https://tracingsignal.com/ text at refactor time, ignoring Cloudflare’s injected beacon script) or to functional UI microcopy listed at the bottom.
 
 **Rule:** No invented testimonials, clients, metrics, credentials, prices, dates, addresses, telephone numbers, team bios or case studies. The site is a single page; no other pages exist.
 

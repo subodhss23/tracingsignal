@@ -2,6 +2,7 @@
 node_modules/
 dist/
 .wrangler/
+.vite/
 *.log
 
 # Local environment and secrets

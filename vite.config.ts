@@ -86,5 +86,9 @@ export default defineConfig({
   appType: 'mpa',
   build: {
     target: 'es2022',
+    // Build straight into the committed Cloudflare deploy directory.
+    // No dist/ duplicate or copy script is needed.
+    outDir: 'production_ready_website/public',
+    emptyOutDir: true,
   },
 });

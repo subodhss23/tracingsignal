@@ -114,7 +114,7 @@ git push origin main       # Cloudflare auto-deploys
 
 - **Cloudflare dashboard:** Workers & Pages → `black-scene-819f` → Deployments → choose the previous deployment → Rollback.
 - **Wrangler:** `npx wrangler deployments list` then `npx wrangler rollback` to return to the prior version.
-- **Source rollback:** the original single-file site is preserved at `legacy/index.html` in the repository. To redeploy it as a last resort, copy it to `production_ready_website/public/index.html` and deploy; or check out the previous commit/tag and rebuild.
+- **Source rollback:** use Cloudflare deployment rollback first. If you ever need the original pre-refactor single-file site, it is available in Git history at commit `52e1e66` (the `legacy/` folder was removed from the working tree): restore `public/index.html` from that commit into `production_ready_website/public/index.html` and deploy. For recent changes, check out the previous commit/tag, run `npm run build`, and push to `main`.
 
 ## 6. What is in this package
 

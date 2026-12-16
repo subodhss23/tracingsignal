@@ -8,7 +8,7 @@ This is the owner’s own site refactor, not a new-client prospecting engagement
 
 - Live site: https://tracingsignal.com/ (fetched 2026-12-15; HTTP 200 via Cloudflare; content identical to repo’s `public/index.html` except a Cloudflare-injected beacon script).
 - Repository: https://github.com/subodhss23/tracingsignal (`main`, commits `52e1e66 updating view port to vertical monitor view`, `e83ed4f configure cloudflare automatic deployment`, `ddaa206 first version of tracing signal`).
-- Local original: `legacy/index.html` (92,489 bytes, 2,574 lines).
+- Original pre-refactor source: `legacy/index.html` (92,489 bytes, 2,574 lines), now removed from the working tree and available in Git history at commit `52e1e66`.
 
 ## Current site audit
 

@@ -6,11 +6,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/sync-production.mjs",
+    "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "build:vite": "tsc --noEmit && vite build",
-    "sync:production": "node scripts/sync-production.mjs",
     "deploy": "npm run build && npx wrangler deploy"
   },
   "dependencies": {

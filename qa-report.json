@@ -30,7 +30,7 @@
     "designManifest": true,
     "designReview": true,
     "summary": true,
-    "legacyPreserved": "legacy/index.html",
+    "legacyPreserved": "Not in working tree (legacy/ removed); original pre-refactor single file available in git history at commit 52e1e66",
     "productionPackage": "production_ready_website/ (public + wrangler.jsonc + instructions.md)",
     "git": "local branch refactor/vite-react; no push performed"
   },

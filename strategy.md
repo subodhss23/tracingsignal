@@ -158,4 +158,4 @@ Owned identity as source of truth. References for craft only: oscilloscope/instr
 | Continuous motion harms accessibility | Reduced-motion static path + persistent footer Pause motion toggle + axe-clean contrast + keyboard controls |
 | SPA lacks JS-less content | Rich styled `<noscript>` fallback; documented limitation of owner-selected stack |
 | Cloudflare deploy breaks domain | Keep worker name `black-scene-819f` and existing dynamic config; instructions cover verification and rollback; do not change domain routing |
-| Owner local test surprises | Local branch only, no push/deploy; README quick start, legacy original preserved, QA evidence provided |
+| Owner local test surprises | Cloudflare-linked main with committed production package; README quick start, pre-refactor original available in Git history, QA evidence provided |

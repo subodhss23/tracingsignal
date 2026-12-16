@@ -12,7 +12,7 @@ Flagship single-page studio website for **Tracing Signal** — identity, systems
 
 The original site was one 92 KB `public/index.html` with ~41 KB of inline CSS and ~31 KB of inline JavaScript. It is now a typed Vite + React single-page application with the same one-page pull-scroll narrative (Systems → Gap → Leverage), the same copy, and the same visual identity — plus studio-level motion, interaction and production packaging.
 
-The original single file is preserved at [`legacy/index.html`](legacy/index.html) for reference and rollback. Nothing was invented: there are no case studies, team bios, testimonials, articles, pricing, or extra routes. The site is one page, as requested.
+The original pre-refactor single file is no longer in the working tree (the `legacy/` folder was removed); it remains available in Git history at commit `52e1e66` if ever needed for reference or rollback. Nothing was invented: there are no case studies, team bios, testimonials, articles, pricing, or extra routes. The site is one page, as requested.
 
 ## Quick start
 
@@ -90,7 +90,6 @@ tracingsignal/
 │   ├── wrangler.jsonc               # worker black-scene-819f, assets: ./public, 404-page handling
 │   ├── .gitignore                   # ignores local .wrangler, env, logs, node_modules
 │   └── instructions.md              # deploy, domain, update and rollback steps
-├── legacy/index.html                # original single-file site (untouched)
 ├── brief.md, content.md, research.md, strategy.md
 ├── design-manifest.json, design-review.md, qa-report.json, summary.txt
 └── .gitignore

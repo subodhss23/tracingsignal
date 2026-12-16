@@ -43,7 +43,7 @@ We rebuilt Tracing Signal from a single 92 KB index.html into a studio-grade Vit
 
 | Area | Before | After | Why it matters |
 | --- | --- | --- | --- |
-| Framework | One HTML file | Vite 8 + React 19 + TypeScript 7, modular components/hooks/styles/data | Maintainable, typed, fast to extend; original kept in legacy/index.html |
+| Framework | One HTML file | Vite 8 + React 19 + TypeScript 7, modular components/hooks/styles/data | Maintainable, typed, fast to extend; original pre-refactor file available in Git history (commit 52e1e66) |
 | Hero signal | Ambient pointer-reactive wave | Interactive stage: tuning reticle, locked trace point, live TRACE HUD, click shock ellipses, offscreen/hidden/paused stop | Turns the brand idea into a signature moment |
 | Preloader | Counter + straight progress bar | Counter + straight progress bar + orange fill endpoint + curtain lift (curved waveform removed per feedback) | Clean single-line loading state |
 | Ticker | Fixed CSS marquee | Forward-only damped scroll-boosted kinetic marquee, hover pause, motion-pause aware | Smooth, flicker-free scroll-reactive detail that stays calm at rest |
@@ -68,7 +68,7 @@ We rebuilt Tracing Signal from a single 92 KB index.html into a studio-grade Vit
 - New interaction: hero reticle/lock point/shock ellipses/HUD, magnetic CTAs, smooth damped ticker, chapter rail, process dial, distance lock-on with mobile scroll + tap ripples, copy-email feedback, motion pause toggle.
 - New content: none invented — only functional UI microcopy (Trace HUD value, chapter labels using existing section names, Copy email/Email copied/Copy failed, Pause/Resume motion, Week 0n / 04 dial readout).
 - New assets: self-hosted fonts, designed og-image.png, apple-touch-icon.png, favicon.svg, manifest, robots.txt, sitemap.xml, llms.txt, _headers.
-- New technical foundation: Vite/React/TypeScript source, typed data module, hooks library, modular CSS, local git branch, legacy reference preserved, docs & QA evidence, production package, branded 404 page + Cloudflare 404-page handling, expanded JSON-LD/llms search files.
+- New technical foundation: Vite/React/TypeScript source, typed data module, hooks library, modular CSS, local git branch, legacy reference preserved, docs & QA evidence, production package, branded 404 page + Cloudflare 404-page handling, expanded JSON-LD/llms search files; pre-refactor original available in Git history (legacy folder removed from working tree).
 
 7. WHY THIS APPROACH
 
@@ -103,7 +103,7 @@ We rebuilt Tracing Signal from a single 92 KB index.html into a studio-grade Vit
 - Speed: ~82 KB gz JS and no third-party requests; self-hosted fonts; fast first paint after preloader.
 - Leads: one obvious email action everywhere; copy-email utility removes friction.
 - Differentiation: instrument motif, interactive hero signal, kinetic ticker, lock-on distance scene and process dial.
-- Durability: typed React components, centralized data, modular CSS, documented build/deploy, legacy original preserved.
+- Durability: typed React components, centralized data, modular CSS, documented build/deploy, pre-refactor original available in Git history.
 - Control: pause-motion preference, no backend, static Cloudflare deployment at $0; easy to add real proof pages later.
 
 10. HOW TO SELL IT (internal framing)
@@ -132,7 +132,7 @@ We rebuilt Tracing Signal from a single 92 KB index.html into a studio-grade Vit
 
 12. PRESENTATION IDEAS (4–5 slides)
 
-1. The 30-second teardown — old single file metrics vs new stack/build (92 KB monolith → modular Vite/React); show legacy/index.html next to source tree.
+1. The 30-second teardown — old single file metrics vs new stack/build (92 KB monolith → modular Vite/React); show the old single file from Git history (commit `52e1e66`) next to the source tree.
 2. The signal, tuned — play hero pointer reticle/click shock, ticker velocity, Distance lock-on in sequence; one idea carried end to end.
 3. Architecture of five — open capability rows and show the clean two-column description + tags layout with staggered reveal; explain that service detail stays text-led with no diagrams or invented proof.
 4. Accessibility & engineering receipt — axe 0 violations, 43/43 interaction checks, reduced-motion static experience, pause-motion toggle, 360–1440 no-overflow, dry-run Cloudflare deploy.
