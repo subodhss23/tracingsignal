@@ -35,6 +35,7 @@ npm run typecheck  # TypeScript only
 - **Accessibility** — WCAG 2.2 AA contrast floor, keyboard controls, visible focus, reduced-motion static experience, manual motion pause, semantic landmarks and a styled no-JS fallback. Last local QA: **43/43 checks**, axe-core **0 violations** desktop + mobile, no horizontal overflow at 360–1440 px.
 - **SEO / AI search** — optimized title/description/OG/Twitter + geo meta, expanded `ProfessionalService` + `WebSite` JSON-LD (`areaServed`, `knowsAbout`, five-service `hasOfferCatalog`), `robots.txt` allowing AI crawlers, `sitemap.xml`, `llms.txt`, `llms-full.txt`, manifest and `_headers`. No hidden keyword text.
 - **404 handling** — branded `public/404.html` (`noindex, follow`); Vite `appType: 'mpa'` + local plugin serve it with HTTP 404, and Cloudflare uses `not_found_handling: "404-page"` (no SPA soft-404s).
+- **Security** — CSP, HSTS, frame denial, nosniff, referrer/permissions policy, COOP/CORP and immutable asset caching via `public/_headers`; no cookies, trackers, third-party scripts or backend; `npm audit` 0 vulnerabilities. See [`security.md`](security.md).
 - **Payload** — about 80 KB gzip JS, 8.8 KB gzip CSS, 3 KB gzip HTML and 36 KB woff2 fonts; DPR capped at 2; canvases pause offscreen/hidden/motion-paused.
 
 ## Project structure
@@ -86,11 +87,12 @@ Do this before every push to `main`; each push triggers a Cloudflare deploy.
 - [ ] Confirm `production_ready_website/public/` contains only deploy files: `index.html`, `404.html`, `assets/`, `fonts/`, `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `site.webmanifest`, icons/OG image and `_headers`.
 - [ ] Do not edit, replace or delete the owner-maintained `public/llms.txt` / `public/llms-full.txt`; let Vite copy them verbatim.
 - [ ] Review `git status --short`; stage only source, docs and the rebuilt `production_ready_website/public/`. Leave unrelated local deletions/caches unstaged.
-- [ ] Run `npm run typecheck` and a quick `npm run preview`; then commit and push.
+- [ ] Run `npm audit`, `npm run typecheck` and a quick `npm run preview`; then commit and push.
 
 ```bash
 rm -rf .vite .wrangler dist legacy     # clean local leftovers if present
 npm run build                          # fresh build -> production_ready_website/public/
+npm audit                              # dependency security check
 npm run typecheck
 git status --short                     # review before staging
 git add <files>                        # source/docs + production_ready_website/public
@@ -100,6 +102,7 @@ git push origin main                   # Cloudflare auto-deploys
 
 ## More detail
 
+- [`security.md`](security.md) — security audit, OWASP Top 10 mapping, headers/CSP and owner checklist.
 - [`qa-report.json`](qa-report.json) — automated checks, accessibility, SEO, build and production evidence.
 - [`design-review.md`](design-review.md) — design critique, scores and fixes.
 - [`summary.txt`](summary.txt) — full project summary and next steps.

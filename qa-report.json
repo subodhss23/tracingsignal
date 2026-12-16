@@ -33,7 +33,8 @@
     "legacyPreserved": "Not in working tree (legacy/ removed); original pre-refactor single file available in git history at commit 52e1e66",
     "productionPackage": "production_ready_website/ (public + wrangler.jsonc + instructions.md)",
     "git": "local branch refactor/vite-react; no push performed",
-    "prePushRoutine": "Documented in README.md and production_ready_website/instructions.md: clean local caches (.vite/.wrangler/dist/legacy), run npm run build into production_ready_website/public, verify only deploy files, never edit protected public/llms files, review git status, typecheck/preview, then commit and push main."
+    "prePushRoutine": "Documented in README.md and production_ready_website/instructions.md: clean local caches (.vite/.wrangler/dist/legacy), run npm run build into production_ready_website/public, verify only deploy files, never edit protected public/llms files, review git status, typecheck/preview, then commit and push main.",
+    "security": "security.md"
   },
   "contentAccuracy": {
     "allMarketingCopyTracedToLegacyAndLiveSite": true,
@@ -323,5 +324,45 @@
     ],
     "result": "Vite build output goes directly to committed Cloudflare deploy folder; 16 production files; 2 woff2 fonts; simpler package scripts",
     "prePushChecklist": "README.md + production_ready_website/instructions.md"
+  },
+  "security": {
+    "auditDate": "2026-12-15",
+    "report": "security.md",
+    "npmAudit": {
+      "runtimeAndDev": 0,
+      "productionOnly": 0
+    },
+    "secretsCommitted": false,
+    "xssScan": "no dangerouslySetInnerHTML, innerHTML, eval, new Function or document.write in src/index.html",
+    "headers": {
+      "file": "public/_headers",
+      "contentSecurityPolicy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; manifest-src 'self'; worker-src 'none'; upgrade-insecure-requests",
+      "hsts": "max-age=31536000",
+      "xFrameOptions": "DENY",
+      "xContentTypeOptions": "nosniff",
+      "xXssProtection": "0",
+      "referrerPolicy": "strict-origin-when-cross-origin",
+      "permissionsPolicy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+      "coop": "same-origin",
+      "corp": "same-origin",
+      "cspNote": "script-src allows unsafe-inline because Cloudflare's edge injects an inline detection script on the live zone and React uses inline style attributes; hash-only tightening path documented in security.md"
+    },
+    "headersTestedLocally": {
+      "mainPageCspViolations": 0,
+      "mainConsoleErrors": 0,
+      "canvasFontsLoaded": true,
+      "notFoundPageStatus": 404,
+      "notFoundStyled": true
+    },
+    "owaspTop10Mapped": true,
+    "runtimeDependencies": [
+      "react",
+      "react-dom"
+    ],
+    "cookiesAnalyticsTrackers": false,
+    "localStorageKeys": [
+      "ts-motion (UI motion preference only)"
+    ],
+    "thirdPartyRuntimeScripts": false
   }
 }

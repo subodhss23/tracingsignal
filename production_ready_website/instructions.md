@@ -7,6 +7,7 @@ This folder is the deployable package for **https://tracingsignal.com/** on Clou
 - **Hosting cost:** $0 — static asset requests on Workers Free plan
 - **SEO / AI files included:** optimized metadata + JSON-LD, `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, manifest, `_headers`
 - **404 handling:** branded `public/404.html`; `wrangler.jsonc` sets `assets.not_found_handling: "404-page"` so unknown paths return a real HTTP 404 page (no SPA soft-404)
+- **Security headers:** `public/_headers` sets CSP, HSTS, frame denial, nosniff, referrer/permissions policy, COOP/CORP and cache rules; full audit in the repository's `security.md`
 - **Build:** `public/` is the committed Vite build output and Cloudflare deploy directory; the source project is the parent directory.
 
 > **Auto-deploy status:** This folder is the committed deploy directory for the Cloudflare-linked `main` branch. Root `wrangler.jsonc` points at `./production_ready_website/public`; pushes to `main` auto-deploy via Cloudflare Workers Builds for worker `black-scene-819f`.
