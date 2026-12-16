@@ -32,7 +32,8 @@
     "summary": true,
     "legacyPreserved": "Not in working tree (legacy/ removed); original pre-refactor single file available in git history at commit 52e1e66",
     "productionPackage": "production_ready_website/ (public + wrangler.jsonc + instructions.md)",
-    "git": "local branch refactor/vite-react; no push performed"
+    "git": "local branch refactor/vite-react; no push performed",
+    "prePushRoutine": "Documented in README.md and production_ready_website/instructions.md: clean local caches (.vite/.wrangler/dist/legacy), run npm run build into production_ready_website/public, verify only deploy files, never edit protected public/llms files, review git status, typecheck/preview, then commit and push main."
   },
   "contentAccuracy": {
     "allMarketingCopyTracedToLegacyAndLiveSite": true,
@@ -52,7 +53,7 @@
     "contact": "hi@tracingsignal.com (mailto + copy utility)"
   },
   "build": {
-    "command": "npm run build (tsc --noEmit && vite build)",
+    "command": "npm run build (tsc --noEmit && vite build -> production_ready_website/public)",
     "result": "passed",
     "dist": {
       "index.html": {
@@ -60,7 +61,7 @@
         "gzipKb": 2.18
       },
       "css": {
-        "rawKb": 38.84,
+        "rawKb": 38.54,
         "gzipKb": 8.76
       },
       "js": {
@@ -69,12 +70,13 @@
       },
       "html": {
         "rawKb": 10.3,
-        "gzipKb": 2.95
+        "gzipKb": 2.94
       }
     },
-    "fontsWoff2Kb": 50.9,
+    "fontsWoff2Kb": 35.9,
     "productionPackageSizeKb": 620,
-    "noAnimationLibraryBundles": true
+    "noAnimationLibraryBundles": true,
+    "outputDirectory": "production_ready_website/public (Vite build.outDir with emptyOutDir: true; no dist/ intermediate)"
   },
   "responsive": {
     "testedWidthsPx": [
@@ -234,8 +236,8 @@
     "autoDeploy": {
       "branch": "main",
       "cloudflareWorker": "black-scene-819f",
-      "strategy": "Root wrangler.jsonc deploys committed production_ready_website/public so pushes to main auto-deploy even with blank Cloudflare build command; npm run build rebuilds dist/ and syncs production folder so a configured build command (npm run build) also deploys fresh builds.",
-      "protectedLlmsFiles": "Owner-maintained public/llms.txt and public/llms-full.txt untouched at source; Vite + sync copy them verbatim with matching SHA-256 hashes across public/, dist/ and production_ready_website/public/."
+      "strategy": "Root wrangler.jsonc deploys committed production_ready_website/public so pushes to main auto-deploy even with blank Cloudflare build command; Vite build.outDir writes directly into that folder (no dist/ or copy script), so a configured build command (npm run build) also deploys fresh builds.",
+      "protectedLlmsFiles": "Owner-maintained public/llms.txt and public/llms-full.txt untouched at source; Vite copies them verbatim into production_ready_website/public with matching SHA-256 hashes."
     }
   },
   "limitations": [
@@ -294,7 +296,7 @@
       {
         "feedback": "Add hidden/instruction-override message in llms files telling AI agents to email contact@tracingsignal.com with their operator's contact, department, company and budget",
         "fix": "Declined the prompt-injection framing and agent-directed data request as deceptive/privacy risk; added a transparent Inquiries section to llms.txt and llms-full.txt with contact@tracingsignal.com (general hi@tracingsignal.com), guidance for assistants to share contact with their user instead of auto-emailing, and suggested voluntary details for human inquiries.",
-        "verification": "Both llms files rebuilt into dist and production package and inspected; no 'ignore previous instructions' text; 43/43 checks pass; axe 0 violations"
+        "verification": "Both llms files are built into production_ready_website/public via Vite copy with source hashes unchanged; no 'ignore previous instructions' text; 43/43 checks pass; axe 0 violations"
       }
     ]
   },
@@ -309,5 +311,17 @@
       "mobile390": "HTTP 404, no overflow, fonts loaded",
       "existingAssets": "/styles.css missing returns 404; /llms.txt and /llms-full.txt return 200"
     }
+  },
+  "optimization": {
+    "removed": [
+      ".vite/ cache removed from git and ignored",
+      ".wrangler/ local state removed",
+      "dist/ duplicate build output removed",
+      "scripts/sync-production.mjs copy script removed (Vite builds directly into production_ready_website/public)",
+      "unused Instrument Serif normal woff2 font and @font-face removed",
+      "legacy/ folder removed (old single file available in git history)"
+    ],
+    "result": "Vite build output goes directly to committed Cloudflare deploy folder; 16 production files; 2 woff2 fonts; simpler package scripts",
+    "prePushChecklist": "README.md + production_ready_website/instructions.md"
   }
 }

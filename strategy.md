@@ -130,7 +130,7 @@ All visible marketing copy is the existing verified copy (`content.md`). Only sm
 
 ## Performance plan
 
-- Initial production payload: ~2.2 KB gzip HTML, ~9.5 KB gzip CSS, ~81.8 KB gzip JS (React 19 + app; ~268 KB raw), ~51 KB woff2 fonts (3 Latin subsets), plus small PNGs (og 214 KB social-only). No animation libraries, no analytics, no third-party requests, no render-blocking Google Fonts.
+- Initial production payload: ~2.2 KB gzip HTML, ~9.5 KB gzip CSS, ~81.8 KB gzip JS (React 19 + app; ~268 KB raw), ~36 KB woff2 fonts (2 Latin subsets), plus small PNGs (og 214 KB social-only). No animation libraries, no analytics, no third-party requests, no render-blocking Google Fonts.
 - Fonts self-hosted with `font-display: swap`; preload Host Grotesk + Instrument Serif italic.
 - Canvas DPR capped at 2; offscreen/tab-hidden/motion-paused stop loops; ResizeObserver avoids layout thrash; rAF-throttled scroll updates.
 - Ticker rAF pauses on hover; method spin is a tiny SVG; canvases pause offscreen/hidden/paused.
@@ -138,11 +138,11 @@ All visible marketing copy is the existing verified copy (`content.md`). Only sm
 
 ## Production and hosting plan
 
-- Build: `npm run build` → `dist/`; package copies `dist/` to `production_ready_website/public/`.
+- Build: `npm run build` → Vite writes directly into `production_ready_website/public/` (`build.outDir`, `emptyOutDir: true`); no intermediate `dist/` or copy script.
 - `production_ready_website/wrangler.jsonc`: name `black-scene-819f`, compatibility date `2026-12-09`, assets directory `./public`; existing custom domain `tracingsignal.com` remains attached in Cloudflare.
 - Root `wrangler.jsonc`: same worker name/date, assets directory `./dist` for direct deploy from source builds.
 - `public/_headers`: security headers + immutable caching for hashed `/assets/*` and `/fonts/*`.
-- No secrets, env files, or local paths committed; `.wrangler/`, `node_modules/`, `dist/` ignored.
+- No secrets, env files, or local paths committed; `.wrangler/`, `.vite/`, `node_modules/` ignored and committed deploy output lives in `production_ready_website/public/`.
 - **Approval gate:** do not push to GitHub or deploy to Cloudflare until owner runs locally and gives written approval.
 
 ## Reference direction

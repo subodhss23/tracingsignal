@@ -43,7 +43,7 @@ We rebuilt Tracing Signal from a single 92 KB index.html into a studio-grade Vit
 
 | Area | Before | After | Why it matters |
 | --- | --- | --- | --- |
-| Framework | One HTML file | Vite 8 + React 19 + TypeScript 7, modular components/hooks/styles/data | Maintainable, typed, fast to extend; original pre-refactor file available in Git history (commit 52e1e66) |
+| Framework | One HTML file | Vite 8 + React 19 + TypeScript 7, modular components/hooks/styles/data; Vite builds directly into committed production_ready_website/public | Maintainable, typed, fast to extend; original pre-refactor file available in Git history (commit 52e1e66) |
 | Hero signal | Ambient pointer-reactive wave | Interactive stage: tuning reticle, locked trace point, live TRACE HUD, click shock ellipses, offscreen/hidden/paused stop | Turns the brand idea into a signature moment |
 | Preloader | Counter + straight progress bar | Counter + straight progress bar + orange fill endpoint + curtain lift (curved waveform removed per feedback) | Clean single-line loading state |
 | Ticker | Fixed CSS marquee | Forward-only damped scroll-boosted kinetic marquee, hover pause, motion-pause aware | Smooth, flicker-free scroll-reactive detail that stays calm at rest |
@@ -57,10 +57,10 @@ We rebuilt Tracing Signal from a single 92 KB index.html into a studio-grade Vit
 | Footer | Brand + copyright | Full index, signal/email/local time, back to top, monumental outlined wordmark, accessible Pause/Resume motion toggle persisted in localStorage | Closes with brand weight and gives visitors control of motion |
 | Custom cursor | Difference-blend ring + label rAF loop | Removed completely; native cursor restored | Owner request; simpler, faster, less gimmicky |
 | AI tags | Blue/cobalt tag text on AI Native | Neutral muted tags like every other service | Owner request; visual consistency |
-| Fonts | Third-party Google Fonts request, repeated weight files | 3 self-hosted Latin woff2 subsets + preloads + SIL OFL license note | Faster, private, reliable, fewer requests |
+| Fonts | Third-party Google Fonts request, repeated weight files | 2 self-hosted Latin woff2 subsets (Host Grotesk variable + Instrument Serif italic; unused normal removed) + preloads + SIL OFL license note | Faster, private, reliable, fewer requests |
 | Accessibility | Contrast failures, no motion pause | AA contrast fixes, axe-core 0 violations desktop/mobile, keyboard paths, reduced motion, persistent pause control, native cursor | WCAG 2.2 AA floor met and verified |
 | SEO / AI | Basic title/description/OG | Optimized title/description with California studio + custom software development + analytics, geo meta, canonical, OG/Twitter with designed og-image.png, expanded ProfessionalService JSON-LD (areaServed California/Sacramento/San Francisco/Bay Area/Worldwide, knowsAbout keywords, five-service OfferCatalog) + WebSite, robots.txt with AI crawler groups, sitemap.xml, llms.txt + llms-full.txt, manifest, apple-touch-icon, _headers; branded 404.html with 404-page handling | Findable, quotable, shareable, agent-readable, no soft-404s |
-| Performance | 92 KB single file + Google Fonts | ~3.0 KB gz HTML (expanded JSON-LD), ~8.8 KB gz CSS, ~80.1 KB gz JS, ~51 KB woff2; no animation libs; DPR cap 2; offscreen pause | Fast on phone and slow connections |
+| Performance | 92 KB single file + Google Fonts | ~3.0 KB gz HTML (expanded JSON-LD), ~8.8 KB gz CSS, ~80.1 KB gz JS, ~36 KB woff2; no animation libs; DPR cap 2; offscreen pause | Fast on phone and slow connections |
 | Hosting | Existing Cloudflare worker | Root wrangler points at ./dist; production_ready_website/public + wrangler.jsonc (same worker black-scene-819f, same domain binding) + instructions.md; wrangler deploy --dry-run passed (4.173.1) | Deployable at $0 without moving the domain |
 
 6. WHAT WE ADDED

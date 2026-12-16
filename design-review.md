@@ -85,7 +85,7 @@
 - **Interactions:** 43/43 automated checks passed, including preloader timeline, hero HUD pointer tracking, smooth ticker drift/hover pause (0 anomalies, max 0.67 px/frame under scroll), chapter rail active/jump, accordion open/switch/keyboard + paragraph/tags reveal and no-diagram assertion, method 01→04 progression, desktop + mobile Distance 0% completion and Becoming reveal + mobile tap interaction, manifesto illumination, copy-email clipboard + status reset, magnetic CTA, motion pause freeze/resume/persist, reduced-motion static path, no-JS fallback, mobile/tablet no-overflow, compact mobile hero rhythm.
 - **Console:** clean in production preview and Vite dev (Strict Mode), no failed requests.
 - **axe-core:** 0 violations desktop and mobile at capabilities with accordion open (chapter rail present); earlier scan found only contrast issues, all fixed.
-- **Per-build sizes:** HTML 10.30 KB (2.95 gz, includes expanded JSON-LD), CSS 38.84 KB (8.76 gz), JS 261.07 KB (80.09 gz), fonts 50.9 KB woff2, package 620 KB.
+- **Per-build sizes:** HTML 10.30 KB (2.94 gz, includes expanded JSON-LD), CSS 38.54 KB (8.76 gz), JS 261.07 KB (80.09 gz), fonts 35.9 KB woff2 (2 subsets), package ~650 KB including social PNG.
 - **SEO / 404 verification:** title/description/canonical/OG/Twitter/geo meta present; JSON-LD parses with `ProfessionalService` + `WebSite`, areas California/Sacramento/San Francisco/Bay Area/Worldwide and five-service offer catalog; robots/sitemap/llms/llms-full resolve 200; `/missing-page` returns branded 404 with `noindex, follow` at desktop and mobile; footer shows original tagline only; no hidden keyword text.
 
 ## Sign-off

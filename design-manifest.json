@@ -121,10 +121,10 @@
       "dprCap": 2,
       "offscreenPause": true,
       "visibilityPause": true,
-      "initialJsGzipKb": 81.75,
-      "initialCssGzipKb": 9.46,
-      "htmlGzipKb": 2.18,
-      "fontWoff2Kb": 50.9
+      "initialJsGzipKb": 80.09,
+      "initialCssGzipKb": 8.76,
+      "htmlGzipKb": 2.94,
+      "fontWoff2Kb": 35.9
     }
   },
   "interaction": {

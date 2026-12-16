@@ -7,7 +7,7 @@ This folder is the deployable package for **https://tracingsignal.com/** on Clou
 - **Hosting cost:** $0 — static asset requests on Workers Free plan
 - **SEO / AI files included:** optimized metadata + JSON-LD, `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, manifest, `_headers`
 - **404 handling:** branded `public/404.html`; `wrangler.jsonc` sets `assets.not_found_handling: "404-page"` so unknown paths return a real HTTP 404 page (no SPA soft-404)
-- **Build:** production build is already copied into `public/`; the source project is the parent directory.
+- **Build:** `public/` is the committed Vite build output and Cloudflare deploy directory; the source project is the parent directory.
 
 > **Auto-deploy status:** This folder is the committed deploy directory for the Cloudflare-linked `main` branch. Root `wrangler.jsonc` points at `./production_ready_website/public`; pushes to `main` auto-deploy via Cloudflare Workers Builds for worker `black-scene-819f`.
 
@@ -29,7 +29,7 @@ Or use the full source project for development:
 cd ..                      # repository root (clients/tracingsignal)
 npm install
 npm run dev                # http://localhost:5173/
-npm run build              # tsc + vite build + sync production_ready_website/public/
+npm run build              # tsc + vite build directly into production_ready_website/public/
 ```
 
 ## 2. Deploy to Cloudflare (after approval only)
@@ -82,7 +82,7 @@ The worker `black-scene-819f` is connected to `subodhss23/tracingsignal` via Clo
 Two supported configurations:
 
 - **No build command in Cloudflare (original plain-HTML setup):** works because `production_ready_website/public/` is committed and updated by `npm run build` before you commit. Pushing to `main` immediately deploys the committed build.
-- **Build command `npm run build` in Cloudflare (recommended for source rebuilds):** pushes to `main` run `tsc --noEmit && vite build && node scripts/sync-production.mjs` and then `npx wrangler deploy`, so changes under `src/`, `index.html` or `public/` rebuild fresh on Cloudflare.
+- **Build command `npm run build` in Cloudflare (recommended for source rebuilds):** pushes to `main` run `tsc --noEmit && vite build` (Vite writes directly into `production_ready_website/public/` with `emptyOutDir: true`) and then `npx wrangler deploy`, so changes under `src/`, `index.html` or `public/` rebuild fresh on Cloudflare.
 
 Check the Cloudflare dashboard → Workers & Pages → `black-scene-819f` → Settings → Builds to confirm Production branch `main`, build command (`npm run build` recommended or blank), deploy command `npx wrangler deploy`, root directory `/`.
 
@@ -91,13 +91,13 @@ Check the Cloudflare dashboard → Workers & Pages → `black-scene-819f` → Se
 ```bash
 cd ..                      # repository root
 npm install                # first time only
-npm run build              # tsc + vite build + sync production_ready_website/public/
+npm run build              # tsc + vite build directly into production_ready_website/public/
 git add -A                 # review status; do not stage unrelated local deletions
 git commit -m "Update site"
 git push origin main       # Cloudflare auto-deploys
 ```
 
-`npm run build` automatically replaces `production_ready_website/public/` with a fresh copy of `dist/`. Do not hand-edit files inside `production_ready_website/public/`; edit `src/`, `public/` or `index.html` at the repo root and rebuild. The owner-maintained `public/llms.txt` and `public/llms-full.txt` are copied verbatim by Vite and by the sync script (hashes stay identical), so do not edit them manually in the build output. `public/_headers` is copied into the build and sets security headers plus immutable caching for hashed `/assets/*` and `/fonts/*`.
+`npm run build` writes the production build directly into `production_ready_website/public/` (Vite `build.outDir` with `emptyOutDir: true`), replacing the previous output. Do not hand-edit files inside `production_ready_website/public/`; edit `src/`, `public/` or `index.html` at the repo root and rebuild. The owner-maintained `public/llms.txt` and `public/llms-full.txt` are copied verbatim by Vite (hashes stay identical), so do not edit them manually in the build output. `public/_headers` is copied into the build and sets security headers plus immutable caching for hashed `/assets/*` and `/fonts/*`.
 
 ## 4. Updating content
 
@@ -108,7 +108,7 @@ git push origin main       # Cloudflare auto-deploys
 - **Metadata, JSON-LD, no-JS fallback:** edit `index.html`.
 - **Static files (robots, sitemap, llms.txt, llms-full.txt, 404.html, favicons, OG image, fonts):** edit `public/`.
 - **SEO metadata and JSON-LD:** edit the head in `index.html`; keep keywords factual and in metadata/structured data/llms files + natural visible copy. Do not add hidden keyword text blocks.
-- **After any change:** `npm run build` (auto-syncs `production_ready_website/public/`), rerun local checks, commit source + synced production folder, push to `main` (Cloudflare auto-deploys) — or run `npx wrangler deploy` manually after login.
+- **After any change:** `npm run build` (writes directly into `production_ready_website/public/`), rerun local checks, commit source + built production folder, push to `main` (Cloudflare auto-deploys) — or run `npx wrangler deploy` manually after login.
 
 ## 5. Rollback
 
@@ -123,7 +123,7 @@ production_ready_website/
 ├── public/
 │   ├── index.html                 # built app shell with metadata, JSON-LD, no-JS fallback
 │   ├── assets/                    # hashed CSS + JS bundles
-│   ├── fonts/                     # 3 self-hosted woff2 subsets + LICENSE.txt
+│   ├── fonts/                     # 2 self-hosted woff2 subsets + LICENSE.txt
 │   ├── favicon.svg
 │   ├── apple-touch-icon.png
 │   ├── og-image.png
@@ -138,6 +138,17 @@ production_ready_website/
 ├── .gitignore                     # local .wrangler/env/logs/deps
 └── instructions.md
 ```
+
+## 6.5 Before every push to GitHub — clean & optimize
+
+Do this before every push to `main`; Cloudflare auto-deploys each push:
+
+- Remove local cache/build leftovers if present: `.vite/`, `.wrangler/`, `dist/`, `legacy/`. Never commit `node_modules/`, logs, `.DS_Store` or `.env*`.
+- Run `npm run build` from the repository root. Vite writes a fresh build directly into `production_ready_website/public/` and clears stale hashed assets automatically.
+- Verify `production_ready_website/public/` has only the deploy files: `index.html`, `404.html`, `assets/`, `fonts/`, `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `site.webmanifest`, icons/OG image and `_headers`.
+- Never hand-edit or delete the owner-maintained `public/llms.txt` / `public/llms-full.txt` source files; let the build copy them verbatim.
+- Review `git status --short` and stage only source, docs and the rebuilt `production_ready_website/public/` output. Leave unrelated local deletions/caches unstaged.
+- Run `npm run typecheck` and a quick `npm run preview` check, then commit and push to `main` (or deploy manually with `npx wrangler deploy`).
 
 ## 7. Guardrails
 

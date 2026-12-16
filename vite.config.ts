@@ -10,7 +10,7 @@ import react from '@vitejs/plugin-react';
  */
 function notFoundPagePlugin() {
   let root = process.cwd();
-  let outDir = path.resolve(root, 'dist');
+  let outDir = path.resolve(root, 'production_ready_website/public');
 
   const sendNotFound = (res: any, htmlPath: string) => {
     fs.readFile(htmlPath, (error, html) => {
