@@ -11,7 +11,7 @@
     "notes": "Single-page pull-scroll site only. No case studies, team bio, testimonials, articles, pricing or extra routes. Existing copy only; no invented proof."
   },
   "stack": {
-    "framework": "Vite 8.4.3 + React 19.3.1 + TypeScript 7.0.2",
+    "framework": "Vite 8.4.4 + React 19.3.1 + TypeScript 7.0.2",
     "styling": "handwritten modular CSS",
     "motion": "CSS + requestAnimationFrame + Canvas 2D (no animation libraries)",
     "hosting": "Cloudflare Workers Static Assets, worker black-scene-819f, $0"
