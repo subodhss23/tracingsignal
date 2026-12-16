@@ -5,7 +5,7 @@ Flagship single-page studio website for **Tracing Signal** — identity, systems
 - **Live domain:** [tracingsignal.com](https://tracingsignal.com/)
 - **Client / owner:** Subodh (`subodhss23` on GitHub)
 - **Tier:** Studio (owner-requested studio-level motion, interaction and engineering)
-- **Status:** Refactor complete locally on branch `refactor/vite-react`. **Not pushed. Not deployed.** Awaiting owner local test and written approval.
+- **Status:** Complete on the Cloudflare-linked `main` repository. Root `wrangler.jsonc` deploys the committed `production_ready_website/public` folder so pushes to `main` auto-deploy via Cloudflare Workers Builds (worker `black-scene-819f`).
 - **Preview locally:** `npm install && npm run dev` → http://localhost:5173/
 
 ## What this is
@@ -21,7 +21,7 @@ Requirements: Node 20.19+ (tested on Node 26.7) and npm.
 ```bash
 npm install
 npm run dev       # local development at http://localhost:5173/
-npm run build     # type-check + production build into dist/
+npm run build     # type-check + Vite build into dist/ + sync production_ready_website/public/
 npm run preview   # serve the production build at http://localhost:4173/
 npm run typecheck # TypeScript only
 ```
@@ -48,7 +48,7 @@ tracingsignal/
 ├── package.json
 ├── tsconfig.json
 ├── vite.config.ts
-├── wrangler.jsonc                   # source deploy config (assets: ./dist)
+├── wrangler.jsonc                   # root deploy config (assets: ./production_ready_website/public, 404-page)
 ├── src/
 │   ├── main.tsx                     # React root + motion preference init
 │   ├── App.tsx                      # page composition + global hooks
@@ -84,8 +84,9 @@ tracingsignal/
 │   ├── favicon.svg, apple-touch-icon.png, og-image.png, site.webmanifest
 │   ├── 404.html, robots.txt, sitemap.xml, llms.txt, llms-full.txt, _headers
 │   └── fonts/                       # 3 self-hosted woff2 subsets + LICENSE.txt
+├── scripts/sync-production.mjs      # copies dist/ -> production_ready_website/public/
 ├── production_ready_website/
-│   ├── public/                      # built, deployable site (copy of dist/)
+│   ├── public/                      # built, deployable site (committed and auto-synced from dist/)
 │   ├── wrangler.jsonc               # worker black-scene-819f, assets: ./public, 404-page handling
 │   ├── .gitignore                   # ignores local .wrangler, env, logs, node_modules
 │   └── instructions.md              # deploy, domain, update and rollback steps
@@ -132,16 +133,20 @@ Detailed evidence is in `qa-report.json` and `design-review.md`. Summary of the 
 - Branded `404.html` verified locally on desktop and mobile: HTTP 404, `noindex, follow`, no overflow, links back home/email; title/description/JSON-LD/robots/sitemap/llms files validated.
 - Original layout parity was verified across six breakpoints before the studio layer (scrollHeight and element boxes identical within 2 px; fonts self-hosted).
 
-## Deploy (after approval only)
+## Cloudflare auto-deploy (main → tracingsignal.com)
 
-Nothing has been pushed to GitHub and nothing has been deployed to Cloudflare yet. Both `gh` and `wrangler` were unauthenticated in this environment.
+The repository is designed so **pushes to `main` auto-deploy** through the existing Cloudflare Workers Builds GitHub connection for worker `black-scene-819f`:
 
-1. Owner tests locally and gives written approval.
-2. `git push origin refactor/vite-react` (or merge to `main` first) once GitHub auth is available.
-3. `npx wrangler login`, then either:
-   - `cd production_ready_website && npx wrangler deploy`, or
-   - from the repo root: `npm run build && npx wrangler deploy` (root `wrangler.jsonc` points at `./dist`).
-4. Confirm the existing worker `black-scene-819f` still has `tracingsignal.com` bound under Cloudflare → Workers & Pages → Domains & Routes.
+- Root `wrangler.jsonc` sets `assets.directory: "./production_ready_website/public"` and `not_found_handling: "404-page"`.
+- `production_ready_website/public/` is committed. Even if the Cloudflare build command is blank (the original plain-HTML setup), the default deploy command `npx wrangler deploy` finds the built site in the repository and deploys it.
+- `npm run build` now runs `tsc --noEmit && vite build && node scripts/sync-production.mjs`, which rebuilds `dist/` and syncs `production_ready_website/public/`. If the Cloudflare dashboard Build command is set to `npm run build`, every push also rebuilds from source before `npx wrangler deploy`. Both modes work.
+- Recommended Cloudflare Workers Builds settings: repository `subodhss23/tracingsignal`, production branch `main`, root directory `/`, build command `npm run build` (optional but recommended for source rebuilds), deploy command `npx wrangler deploy`. No Cloudflare credentials exist in the repo.
+- Owner-maintained `public/llms.txt` and `public/llms-full.txt` are copied verbatim by Vite and by the sync script; their source hashes stay identical across `public/`, `dist/` and `production_ready_website/public/`.
+- After source/content edits: run `npm run build` (updates the committed production folder), commit source + synced `production_ready_website/public/`, and push to `main`. Cloudflare then deploys automatically.
+
+Manual deploy alternatives still work after `npx wrangler login`:
+- `npm run deploy` from the repo root (builds, syncs, then `npx wrangler deploy`), or
+- `cd production_ready_website && npx wrangler deploy`.
 
 Full details: [`production_ready_website/instructions.md`](production_ready_website/instructions.md).
 

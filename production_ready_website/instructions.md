@@ -9,7 +9,7 @@ This folder is the deployable package for **https://tracingsignal.com/** on Clou
 - **404 handling:** branded `public/404.html`; `wrangler.jsonc` sets `assets.not_found_handling: "404-page"` so unknown paths return a real HTTP 404 page (no SPA soft-404)
 - **Build:** production build is already copied into `public/`; the source project is the parent directory.
 
-> **Status:** Nothing has been pushed to GitHub or deployed yet. The owner is testing locally and must approve in writing before running the deploy commands below.
+> **Auto-deploy status:** This folder is the committed deploy directory for the Cloudflare-linked `main` branch. Root `wrangler.jsonc` points at `./production_ready_website/public`; pushes to `main` auto-deploy via Cloudflare Workers Builds for worker `black-scene-819f`.
 
 ## 1. Local preview
 
@@ -29,7 +29,7 @@ Or use the full source project for development:
 cd ..                      # repository root (clients/tracingsignal)
 npm install
 npm run dev                # http://localhost:5173/
-npm run build              # rebuild dist/
+npm run build              # tsc + vite build + sync production_ready_website/public/
 ```
 
 ## 2. Deploy to Cloudflare (after approval only)
@@ -50,7 +50,7 @@ WRANGLER_SEND_METRICS=false npx wrangler deploy --dry-run
 
 ### Option B — deploy from the source root
 
-The repository root `wrangler.jsonc` points at `./dist` and uses the same worker name.
+The repository root `wrangler.jsonc` points at `./production_ready_website/public` and uses the same worker name. Root `npm run deploy` runs the build/sync first and then `npx wrangler deploy`.
 
 ```bash
 cd ..                      # repository root
@@ -71,17 +71,33 @@ Expected live checks:
 - https://tracingsignal.com/this-page-does-not-exist returns HTTP 404 with the branded “Signal lost” page (not a 200 redirect to the home page).
 - No console errors in browser dev tools.
 
-## 3. Rebuilding this package after source changes
+## 3. Automatic Cloudflare deployment on GitHub main
+
+The worker `black-scene-819f` is connected to `subodhss23/tracingsignal` via Cloudflare Workers Builds:
+
+1. Cloudflare watches the production branch (`main`).
+2. On push, Workers Builds runs the configured **Build command** (if set) and then the **Deploy command** (default `npx wrangler deploy`).
+3. Wrangler reads root `wrangler.jsonc` → `assets.directory: "./production_ready_website/public"` and uploads the built site, including the branded `404.html` (`not_found_handling: "404-page"`).
+
+Two supported configurations:
+
+- **No build command in Cloudflare (original plain-HTML setup):** works because `production_ready_website/public/` is committed and updated by `npm run build` before you commit. Pushing to `main` immediately deploys the committed build.
+- **Build command `npm run build` in Cloudflare (recommended for source rebuilds):** pushes to `main` run `tsc --noEmit && vite build && node scripts/sync-production.mjs` and then `npx wrangler deploy`, so changes under `src/`, `index.html` or `public/` rebuild fresh on Cloudflare.
+
+Check the Cloudflare dashboard → Workers & Pages → `black-scene-819f` → Settings → Builds to confirm Production branch `main`, build command (`npm run build` recommended or blank), deploy command `npx wrangler deploy`, root directory `/`.
+
+### Rebuilding locally before pushing
 
 ```bash
 cd ..                      # repository root
 npm install                # first time only
-npm run build
-rm -rf production_ready_website/public
-cp -R dist production_ready_website/public
+npm run build              # tsc + vite build + sync production_ready_website/public/
+git add -A                 # review status; do not stage unrelated local deletions
+git commit -m "Update site"
+git push origin main       # Cloudflare auto-deploys
 ```
 
-Do not hand-edit files inside `production_ready_website/public/`; edit `src/`, `public/` or `index.html` at the repo root, rebuild, and recopy. `public/_headers` is copied into the build and sets security headers plus immutable caching for hashed `/assets/*` and `/fonts/*`.
+`npm run build` automatically replaces `production_ready_website/public/` with a fresh copy of `dist/`. Do not hand-edit files inside `production_ready_website/public/`; edit `src/`, `public/` or `index.html` at the repo root and rebuild. The owner-maintained `public/llms.txt` and `public/llms-full.txt` are copied verbatim by Vite and by the sync script (hashes stay identical), so do not edit them manually in the build output. `public/_headers` is copied into the build and sets security headers plus immutable caching for hashed `/assets/*` and `/fonts/*`.
 
 ## 4. Updating content
 
@@ -92,7 +108,7 @@ Do not hand-edit files inside `production_ready_website/public/`; edit `src/`, `
 - **Metadata, JSON-LD, no-JS fallback:** edit `index.html`.
 - **Static files (robots, sitemap, llms.txt, llms-full.txt, 404.html, favicons, OG image, fonts):** edit `public/`.
 - **SEO metadata and JSON-LD:** edit the head in `index.html`; keep keywords factual and in metadata/structured data/llms files + natural visible copy. Do not add hidden keyword text blocks.
-- **After any change:** `npm run build`, rerun local checks, recopy `dist/` into `production_ready_website/public/`, then deploy.
+- **After any change:** `npm run build` (auto-syncs `production_ready_website/public/`), rerun local checks, commit source + synced production folder, push to `main` (Cloudflare auto-deploys) — or run `npx wrangler deploy` manually after login.
 
 ## 5. Rollback
 

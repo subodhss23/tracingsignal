@@ -225,12 +225,18 @@
   "productionReadiness": {
     "package": "production_ready_website/",
     "publicMatchesDist": true,
-    "wranglerRoot": "name black-scene-819f, compatibility_date 2026-12-09, assets ./dist",
-    "wranglerPackage": "name black-scene-819f, compatibility_date 2026-12-09, assets ./public",
+    "wranglerRoot": "name black-scene-819f, compatibility_date 2026-12-09, assets ./production_ready_website/public, not_found_handling 404-page",
+    "wranglerPackage": "name black-scene-819f, compatibility_date 2026-12-09, assets ./public, not_found_handling 404-page",
     "wranglerDryRun": "passed from production_ready_website/ with Wrangler 4.173.1 (--dry-run: exiting now)",
     "domainStrategy": "Keep existing worker black-scene-819f and existing tracingsignal.com binding",
     "hostingCost": "$0 on Workers Free static assets",
-    "secretsCommitted": false
+    "secretsCommitted": false,
+    "autoDeploy": {
+      "branch": "main",
+      "cloudflareWorker": "black-scene-819f",
+      "strategy": "Root wrangler.jsonc deploys committed production_ready_website/public so pushes to main auto-deploy even with blank Cloudflare build command; npm run build rebuilds dist/ and syncs production folder so a configured build command (npm run build) also deploys fresh builds.",
+      "protectedLlmsFiles": "Owner-maintained public/llms.txt and public/llms-full.txt untouched at source; Vite + sync copy them verbatim with matching SHA-256 hashes across public/, dist/ and production_ready_website/public/."
+    }
   },
   "limitations": [
     "Owner-selected Vite + React SPA requires JavaScript for the full interactive page; a styled <noscript> fallback provides offer summary, services and email.",
